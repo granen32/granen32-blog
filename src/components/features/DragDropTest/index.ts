@@ -1,0 +1,1 @@
+export { DragDropTest } from './DragDropTest';
