@@ -1,8 +1,6 @@
 'use client';
 
-import React from 'react';
-
-const ColorPalette: React.FC = () => {
+const ColorPalette = () => {
   const colorCategories = [
     {
       name: 'Base',
@@ -260,31 +258,31 @@ const ColorPalette: React.FC = () => {
   ];
 
   return (
-    <div className="p-8 space-y-12  bg-indigo-50 min-h-screen">
-      <h1 className="text-3xl font-bold text-primary mb-8">
+    <div className='p-8 space-y-12  bg-indigo-50 min-h-screen'>
+      <h1 className='text-3xl font-bold text-primary mb-8'>
         FacePilot 컬러 팔레트
       </h1>
 
       {/* Primitive Colors */}
-      <div className="space-y-8">
-        <h2 className="text-2xl font-bold text-primary border-b border-primary pb-2">
+      <div className='space-y-8'>
+        <h2 className='text-2xl font-bold text-primary border-b border-primary pb-2'>
           Primitive Colors
         </h2>
         {colorCategories.map(category => (
-          <div key={category.name} className="space-y-4">
-            <h3 className="text-xl font-semibold text-secondary ">
+          <div key={category.name} className='space-y-4'>
+            <h3 className='text-xl font-semibold text-secondary '>
               {category.name}
             </h3>
-            <div className="flex flex-wrap gap-4">
+            <div className='flex flex-wrap gap-4'>
               {category.colors.map(color => (
                 <div
                   key={color.name}
-                  className="flex flex-col items-center space-y-2"
+                  className='flex flex-col items-center space-y-2'
                 >
                   <div
                     className={`w-16 h-16 rounded-lg border border-primary  ${color.class}`}
                   />
-                  <span className="text-sm font-medium text-tertiary ">
+                  <span className='text-sm font-medium text-tertiary '>
                     {color.name}
                   </span>
                 </div>
@@ -295,25 +293,25 @@ const ColorPalette: React.FC = () => {
       </div>
 
       {/* Semantic Colors */}
-      <div className="space-y-8">
-        <h2 className="text-2xl font-bold text-text-primary  border-b border-primary  pb-2">
+      <div className='space-y-8'>
+        <h2 className='text-2xl font-bold text-text-primary  border-b border-primary  pb-2'>
           Semantic Colors
         </h2>
         {semanticCategories.map(category => (
-          <div key={category.name} className="space-y-4">
-            <h3 className="text-xl font-semibold text-secondary ">
+          <div key={category.name} className='space-y-4'>
+            <h3 className='text-xl font-semibold text-secondary '>
               {category.name}
             </h3>
-            <div className="flex flex-wrap gap-4">
+            <div className='flex flex-wrap gap-4'>
               {category.colors.map(color => (
                 <div
                   key={color.name}
-                  className="flex flex-col items-center space-y-2"
+                  className='flex flex-col items-center space-y-2'
                 >
                   <div
                     className={`w-16 h-16 rounded-lg border border-primary  ${color.class}`}
                   />
-                  <span className="text-sm font-medium text-tertiary ">
+                  <span className='text-sm font-medium text-tertiary '>
                     {color.name}
                   </span>
                 </div>

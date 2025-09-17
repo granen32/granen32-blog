@@ -62,12 +62,12 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
     return (
       <div className={cn('w-full', className)}>
         {(showLabel || label) && (
-          <div className="flex justify-between items-center mb-2">
-            <label htmlFor={id} className="text-sm font-medium text-primary ">
+          <div className='flex justify-between items-center mb-2'>
+            <label htmlFor={id} className='text-sm font-medium text-primary '>
               {label || 'Progress'}
             </label>
             {showPercentage && (
-              <span className="text-sm text-gray-500 ">
+              <span className='text-sm text-gray-500 '>
                 {Math.round(percentage)}%
               </span>
             )}
@@ -77,7 +77,7 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
         <div
           ref={ref}
           id={id}
-          role="progressbar"
+          role='progressbar'
           aria-valuenow={value}
           aria-valuemin={0}
           aria-valuemax={max}
@@ -105,8 +105,8 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
         </div>
 
         {showPercentage && !showLabel && !label && (
-          <div className="text-right mt-1">
-            <span className="text-sm text-gray-500 ">
+          <div className='text-right mt-1'>
+            <span className='text-sm text-gray-500 '>
               {Math.round(percentage)}%
             </span>
           </div>

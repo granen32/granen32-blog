@@ -20,10 +20,10 @@ export const Spinner = ({ size, className }: SpinnerProps) => {
         sizeClasses[size as keyof typeof sizeClasses],
         className
       )}
-      role="status"
-      aria-label="Loading"
+      role='status'
+      aria-label='Loading'
     >
-      <span className="sr-only">Loading...</span>
+      <span className='sr-only'>Loading...</span>
     </div>
   );
 };

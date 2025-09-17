@@ -1,7 +1,6 @@
 import React from 'react';
 
-import { Spinner } from '../Spinner';
-
+import { Spinner } from '@/components/ui/Spinner';
 import { ButtonType } from '@/constant/ui/button';
 import { CommonSize } from '@/constant/ui/common';
 import { cn } from '@/utils/cn';
@@ -23,8 +22,8 @@ export interface ButtonProps {
   preserveWidthOnLoading?: boolean;
 }
 
-export const Button: React.FC<ButtonProps> = ({
-  size = 'MEDIUM',
+export const Button = ({
+  size = CommonSize.MEDIUM,
   full,
   type = 'primary',
   fullRounded,
@@ -38,7 +37,7 @@ export const Button: React.FC<ButtonProps> = ({
   isLoading = false,
   preserveWidthOnLoading = true,
   ...props
-}) => {
+}: ButtonProps) => {
   // 로딩 시 기존 버튼 너비 유지용 측정
   const btnRef = React.useRef<HTMLButtonElement | null>(null);
   const [fixedWidth, setFixedWidth] = React.useState<number | undefined>(
@@ -99,7 +98,7 @@ export const Button: React.FC<ButtonProps> = ({
   const paintIcon = (node: React.ReactNode, colorClass: string) => {
     if (!node) return null;
     if (React.isValidElement(node)) {
-      const existing = (node.props as { className?: string })?.className || '';
+      const existing = node.props?.className || '';
       return React.cloneElement(node as React.ReactElement, {
         className: cn(existing, colorClass),
       });
@@ -132,7 +131,7 @@ export const Button: React.FC<ButtonProps> = ({
       onClick={onClick}
       ref={btnRef}
       style={{
-        ...(props as any)?.style,
+        ...(props as { style?: React.CSSProperties })?.style,
         width:
           isLoading && preserveWidthOnLoading && fixedWidth
             ? fixedWidth

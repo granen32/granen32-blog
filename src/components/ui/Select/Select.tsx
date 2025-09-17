@@ -149,20 +149,20 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
         {label && (
           <label
             htmlFor={selectId}
-            className="block text-sm font-medium text-primary  mb-1"
+            className='block text-sm font-medium text-primary  mb-1'
           >
             {label}
-            {required && <span className="text-red-500 ml-1">*</span>}
+            {required && <span className='text-red-500 ml-1'>*</span>}
           </label>
         )}
 
-        <div className="relative" ref={dropdownRef}>
+        <div className='relative' ref={dropdownRef}>
           {/* 선택된 값 표시 영역 */}
           <div
             id={selectId}
-            role="combobox"
+            role='combobox'
             aria-expanded={isOpen}
-            aria-haspopup="listbox"
+            aria-haspopup='listbox'
             aria-label={label || placeholder}
             tabIndex={disabled ? -1 : 0}
             onClick={handleToggle}
@@ -181,8 +181,8 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
               transition-colors duration-200
             `}
           >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-2">
+            <div className='flex items-center justify-between'>
+              <div className='flex items-center space-x-2'>
                 <span
                   className={
                     selectedOption ? 'text-primary ' : 'text-gray-500 '
@@ -193,20 +193,20 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
                     : placeholder || emptyOptionText}
                 </span>
               </div>
-              <div className="flex flex-col">
+              <div className='flex flex-col'>
                 <svg
                   className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${
                     isOpen ? 'rotate-180' : ''
                   }`}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+                  fill='none'
+                  stroke='currentColor'
+                  viewBox='0 0 24 24'
                 >
                   <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                    strokeLinecap='round'
+                    strokeLinejoin='round'
                     strokeWidth={2}
-                    d="M19 9l-7 7-7-7"
+                    d='M19 9l-7 7-7-7'
                   />
                 </svg>
               </div>
@@ -226,34 +226,34 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
             >
               {/* 검색 입력 */}
               {searchable && (
-                <div className="p-2 border-b border-gray-200 ">
+                <div className='p-2 border-b border-gray-200 '>
                   <input
                     ref={inputRef}
-                    type="text"
-                    placeholder="검색..."
+                    type='text'
+                    placeholder='검색...'
                     value={searchTerm}
                     onChange={e => setSearchTerm(e.target.value)}
-                    className="w-full px-3 py-2 text-sm border border-gray-300  rounded-md
+                    className='w-full px-3 py-2 text-sm border border-gray-300  rounded-md
                              bg-white  text-primary
-                             focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                             focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent'
                   />
                 </div>
               )}
 
               {/* 옵션 목록 */}
               <div
-                className="overflow-y-auto"
+                className='overflow-y-auto'
                 style={{ maxHeight: `${maxHeight - (searchable ? 60 : 0)}px` }}
               >
                 {filteredOptions.length === 0 ? (
-                  <div className="px-3 py-2 text-sm text-gray-500 ">
+                  <div className='px-3 py-2 text-sm text-gray-500 '>
                     {searchTerm ? '검색 결과가 없습니다' : '옵션이 없습니다'}
                   </div>
                 ) : (
                   filteredOptions.map(option => (
                     <div
                       key={option.value}
-                      role="option"
+                      role='option'
                       aria-selected={
                         String(option.value) === String(currentValue)
                       }
@@ -269,13 +269,13 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
                         ${option.disabled ? 'opacity-50 cursor-not-allowed' : ''}
                       `}
                     >
-                      <div className="flex items-center space-x-2">
+                      <div className='flex items-center space-x-2'>
                         <div>
-                          <div className="text-sm font-medium">
+                          <div className='text-sm font-medium'>
                             {option.name}
                           </div>
                           {option.description && (
-                            <div className="text-xs opacity-75">
+                            <div className='text-xs opacity-75'>
                               {option.description}
                             </div>
                           )}
@@ -283,16 +283,16 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
                       </div>
                       {String(option.value) === String(currentValue) && (
                         <svg
-                          className="w-4 h-4 text-primary"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
+                          className='w-4 h-4 text-primary'
+                          fill='none'
+                          stroke='currentColor'
+                          viewBox='0 0 24 24'
                         >
                           <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
+                            strokeLinecap='round'
+                            strokeLinejoin='round'
                             strokeWidth={2}
-                            d="M5 13l4 4L19 7"
+                            d='M5 13l4 4L19 7'
                           />
                         </svg>
                       )}
@@ -306,14 +306,14 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
 
         {/* 에러 메시지 */}
         {error && (
-          <p id={`${selectId}-error`} className="mt-1 text-sm text-red-600">
+          <p id={`${selectId}-error`} className='mt-1 text-sm text-red-600'>
             {error}
           </p>
         )}
 
         {/* 도움말 텍스트 */}
         {helperText && !error && (
-          <p id={`${selectId}-helper`} className="mt-1 text-sm text-gray-500 ">
+          <p id={`${selectId}-helper`} className='mt-1 text-sm text-gray-500 '>
             {helperText}
           </p>
         )}

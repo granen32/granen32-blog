@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { useLocale, useLocaleInitialization } from '@/hooks/useLocaleStore';
 import { useNavigationTranslations } from '@/hooks/useTranslations';
@@ -14,12 +14,12 @@ interface LanguageSwitcherProps {
   variant?: 'dropdown' | 'buttons';
 }
 
-const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
+const LanguageSwitcher = ({
   className,
   showFlags = true,
   showNames = true,
   variant = 'dropdown',
-}) => {
+}: LanguageSwitcherProps) => {
   const { currentLocale, isChanging, changeLocale } = useLocale();
   const t = useNavigationTranslations();
   const [isOpen, setIsOpen] = useState(false);
@@ -110,10 +110,10 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
             )}
             aria-label={`${t('language')} ${localeNames[locale]}`}
             aria-pressed={currentLocale === locale}
-            type="button"
+            type='button'
           >
             {showFlags && (
-              <span className="text-lg">{localeFlags[locale]}</span>
+              <span className='text-lg'>{localeFlags[locale]}</span>
             )}
             {showNames && <span>{localeNames[locale]}</span>}
           </button>
@@ -136,18 +136,18 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
         )}
         aria-label={t('language')}
         aria-expanded={isOpen}
-        aria-haspopup="listbox"
-        type="button"
+        aria-haspopup='listbox'
+        type='button'
       >
         {isChanging ? (
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 border-2 border-gray-300 border-t-blue-500 rounded-full animate-spin" />
-            <span className="text-sm">Changing...</span>
+          <div className='flex items-center gap-2'>
+            <div className='w-4 h-4 border-2 border-gray-300 border-t-blue-500 rounded-full animate-spin' />
+            <span className='text-sm'>Changing...</span>
           </div>
         ) : (
           <>
             {showFlags && (
-              <span className="text-lg">{currentLocaleInfo.flag}</span>
+              <span className='text-lg'>{currentLocaleInfo.flag}</span>
             )}
             {showNames && <span>{currentLocaleInfo.name}</span>}
             <svg
@@ -155,15 +155,15 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
                 'w-4 h-4 transition-transform',
                 isOpen ? 'rotate-180' : ''
               )}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+              fill='none'
+              stroke='currentColor'
+              viewBox='0 0 24 24'
             >
               <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
+                strokeLinecap='round'
+                strokeLinejoin='round'
                 strokeWidth={2}
-                d="M19 9l-7 7-7-7"
+                d='M19 9l-7 7-7-7'
               />
             </svg>
           </>
@@ -174,17 +174,17 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
         <>
           {/* Backdrop */}
           <div
-            className="fixed inset-0 z-10"
+            className='fixed inset-0 z-10'
             onClick={() => setIsOpen(false)}
           />
 
           {/* Dropdown */}
           <div
-            className="absolute right-0 mt-2 w-48 bg-white  border border-gray-300  rounded-md shadow-lg z-20"
-            role="listbox"
+            className='absolute right-0 mt-2 w-48 bg-white  border border-gray-300  rounded-md shadow-lg z-20'
+            role='listbox'
             aria-label={t('language')}
           >
-            <div className="py-1">
+            <div className='py-1'>
               {locales.map(locale => (
                 <button
                   key={locale}
@@ -197,24 +197,24 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
                       ? 'bg-blue-50 text-blue-700 '
                       : 'text-primary '
                   )}
-                  role="option"
+                  role='option'
                   aria-selected={currentLocale === locale}
-                  type="button"
+                  type='button'
                 >
                   {showFlags && (
-                    <span className="text-lg">{localeFlags[locale]}</span>
+                    <span className='text-lg'>{localeFlags[locale]}</span>
                   )}
                   {showNames && <span>{localeNames[locale]}</span>}
                   {currentLocale === locale && (
                     <svg
-                      className="w-4 h-4 ml-auto"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
+                      className='w-4 h-4 ml-auto'
+                      fill='currentColor'
+                      viewBox='0 0 20 20'
                     >
                       <path
-                        fillRule="evenodd"
-                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                        clipRule="evenodd"
+                        fillRule='evenodd'
+                        d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z'
+                        clipRule='evenodd'
                       />
                     </svg>
                   )}

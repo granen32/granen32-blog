@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-import { Skeleton } from '../Skeleton';
-
+import { Skeleton } from '@/components/ui/Skeleton';
 import { cn } from '@/utils/cn';
 
 export interface AsyncWrapperProps {
@@ -12,13 +11,13 @@ export interface AsyncWrapperProps {
   minLoadingTime?: number; // 최소 로딩 시간 (ms)
 }
 
-export const AsyncWrapper: React.FC<AsyncWrapperProps> = ({
+export const AsyncWrapper = ({
   children,
   skeleton,
   className,
   delay = 0,
   minLoadingTime = 0,
-}) => {
+}: AsyncWrapperProps) => {
   const [isLoading, setIsLoading] = useState(true);
   const [startTime] = useState(Date.now());
 
@@ -38,7 +37,7 @@ export const AsyncWrapper: React.FC<AsyncWrapperProps> = ({
   if (isLoading) {
     return (
       <div className={cn('animate-pulse', className)}>
-        {skeleton || <Skeleton className="w-full h-32" />}
+        {skeleton || <Skeleton className='w-full h-32' />}
       </div>
     );
   }

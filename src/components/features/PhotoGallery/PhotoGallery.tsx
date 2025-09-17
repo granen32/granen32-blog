@@ -172,9 +172,9 @@ const PhotoGalleryContent = () => {
   const activePhoto = availablePhotos.find(p => p.id === activeId);
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="max-w-7xl mx-auto px-4">
-        <h1 className="text-3xl font-bold text-primary mb-8 text-center">
+    <div className='min-h-screen bg-gray-50 py-8'>
+      <div className='max-w-7xl mx-auto px-4'>
+        <h1 className='text-3xl font-bold text-primary mb-8 text-center'>
           가로 레이아웃 사진 갤러리 드래그 & 드롭
         </h1>
 
@@ -184,24 +184,24 @@ const PhotoGalleryContent = () => {
           onDragStart={handleDragStart}
           onDragEnd={handleDragEnd}
         >
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className='grid grid-cols-1 lg:grid-cols-2 gap-8'>
             {/* 왼쪽: 사용 가능한 사진들 */}
-            <div className="bg-white rounded-lg shadow-lg p-6">
-              <h2 className="text-xl font-semibold mb-4 text-primary">
+            <div className='bg-white rounded-lg shadow-lg p-6'>
+              <h2 className='text-xl font-semibold mb-4 text-primary'>
                 사용 가능한 사진들
               </h2>
               <SectionLoader
-                sectionKey="photos"
+                sectionKey='photos'
                 skeleton={
-                  <div className="grid grid-cols-2 gap-4 min-h-[400px]">
+                  <div className='grid grid-cols-2 gap-4 min-h-[400px]'>
                     {Array.from({ length: 6 }).map((_, index) => (
-                      <div key={index} className="bg-gray-100 rounded-lg p-2">
+                      <div key={index} className='bg-gray-100 rounded-lg p-2'>
                         <Skeleton
-                          className="w-full h-32 mb-2"
-                          variant="rectangular"
+                          className='w-full h-32 mb-2'
+                          variant='rectangular'
                         />
-                        <Skeleton className="w-3/4 h-4 mb-1" variant="text" />
-                        <Skeleton className="w-1/2 h-3" variant="text" />
+                        <Skeleton className='w-3/4 h-4 mb-1' variant='text' />
+                        <Skeleton className='w-1/2 h-3' variant='text' />
                       </div>
                     ))}
                   </div>
@@ -212,28 +212,28 @@ const PhotoGalleryContent = () => {
                   strategy={verticalListSortingStrategy}
                 >
                   <div
-                    id="available-photos"
-                    className="grid grid-cols-2 gap-4 min-h-[400px]"
+                    id='available-photos'
+                    className='grid grid-cols-2 gap-4 min-h-[400px]'
                   >
                     {availablePhotos.map((photo, index) => (
                       <DraggableItem
                         key={photo.id}
                         id={photo.id}
                         index={index}
-                        itemType="photo"
+                        itemType='photo'
                         itemData={photo}
-                        className="bg-gray-100 rounded-lg p-2 hover:shadow-md transition-shadow"
+                        className='bg-gray-100 rounded-lg p-2 hover:shadow-md transition-shadow'
                       >
-                        <div className="text-center">
+                        <div className='text-center'>
                           <img
                             src={photo.src}
                             alt={photo.title}
-                            className="w-full h-32 object-cover rounded-lg mb-2"
+                            className='w-full h-32 object-cover rounded-lg mb-2'
                           />
-                          <h3 className="font-medium text-sm text-primary">
+                          <h3 className='font-medium text-sm text-primary'>
                             {photo.title}
                           </h3>
-                          <p className="text-xs text-gray-500">
+                          <p className='text-xs text-gray-500'>
                             {photo.description}
                           </p>
                         </div>
@@ -245,61 +245,61 @@ const PhotoGalleryContent = () => {
             </div>
 
             {/* 오른쪽: 4개의 드롭 존 */}
-            <div className="bg-white rounded-lg shadow-lg p-6">
-              <h2 className="text-xl font-semibold mb-4 text-primary">
+            <div className='bg-white rounded-lg shadow-lg p-6'>
+              <h2 className='text-xl font-semibold mb-4 text-primary'>
                 선택된 사진들 (4개 슬롯)
               </h2>
-              <div className="grid grid-cols-2 gap-4">
+              <div className='grid grid-cols-2 gap-4'>
                 {dropZones.map((zone, index) => (
                   <DropZone
                     key={zone.id}
                     id={zone.id}
-                    containerId="drop-zones"
+                    containerId='drop-zones'
                     acceptFrom={['photo']}
-                    className="min-h-[200px] flex items-center justify-center"
+                    className='min-h-[200px] flex items-center justify-center'
                   >
                     {zone.photo ? (
                       <DraggableItem
                         key={zone.photo.id}
                         id={zone.photo.id}
                         index={index}
-                        itemType="photo"
+                        itemType='photo'
                         itemData={zone.photo}
-                        className="w-full"
+                        className='w-full'
                       >
-                        <div className="text-center">
+                        <div className='text-center'>
                           <img
                             src={zone.photo.src}
                             alt={zone.photo.title}
-                            className="w-full h-32 object-cover rounded-lg mb-2"
+                            className='w-full h-32 object-cover rounded-lg mb-2'
                           />
-                          <h3 className="font-medium text-sm text-primary">
+                          <h3 className='font-medium text-sm text-primary'>
                             {zone.photo.title}
                           </h3>
-                          <p className="text-xs text-gray-500">
+                          <p className='text-xs text-gray-500'>
                             {zone.photo.description}
                           </p>
                         </div>
                       </DraggableItem>
                     ) : (
-                      <div className="text-center text-gray-400">
-                        <div className="w-16 h-16 mx-auto mb-2 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center">
+                      <div className='text-center text-gray-400'>
+                        <div className='w-16 h-16 mx-auto mb-2 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center'>
                           <svg
-                            className="w-8 h-8"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
+                            className='w-8 h-8'
+                            fill='none'
+                            stroke='currentColor'
+                            viewBox='0 0 24 24'
                           >
                             <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
+                              strokeLinecap='round'
+                              strokeLinejoin='round'
                               strokeWidth={2}
-                              d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+                              d='M12 6v6m0 0v6m0-6h6m-6 0H6'
                             />
                           </svg>
                         </div>
-                        <p className="text-sm">슬롯 {index + 1}</p>
-                        <p className="text-xs">사진을 드래그하세요</p>
+                        <p className='text-sm'>슬롯 {index + 1}</p>
+                        <p className='text-xs'>사진을 드래그하세요</p>
                       </div>
                     )}
                   </DropZone>
@@ -310,14 +310,14 @@ const PhotoGalleryContent = () => {
 
           <DragOverlay>
             {activePhoto ? (
-              <div className="bg-white rounded-lg p-2 shadow-lg opacity-90">
-                <div className="text-center">
+              <div className='bg-white rounded-lg p-2 shadow-lg opacity-90'>
+                <div className='text-center'>
                   <img
                     src={activePhoto.src}
                     alt={activePhoto.title}
-                    className="w-32 h-24 object-cover rounded-lg mb-2"
+                    className='w-32 h-24 object-cover rounded-lg mb-2'
                   />
-                  <h3 className="font-medium text-sm text-primary">
+                  <h3 className='font-medium text-sm text-primary'>
                     {activePhoto.title}
                   </h3>
                 </div>
@@ -326,9 +326,9 @@ const PhotoGalleryContent = () => {
           </DragOverlay>
         </DndContext>
 
-        <div className="mt-8 bg-white rounded-lg shadow-lg p-6">
-          <h2 className="text-xl font-semibold mb-4 text-primary">사용법</h2>
-          <div className="text-primary space-y-2">
+        <div className='mt-8 bg-white rounded-lg shadow-lg p-6'>
+          <h2 className='text-xl font-semibold mb-4 text-primary'>사용법</h2>
+          <div className='text-primary space-y-2'>
             <p>
               • 왼쪽 사진을 오른쪽 4개 슬롯 중 하나로 드래그하여 배치할 수
               있습니다.

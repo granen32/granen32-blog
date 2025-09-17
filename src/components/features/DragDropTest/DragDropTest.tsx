@@ -64,45 +64,45 @@ export const DragDropTest = () => {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-lg p-6">
-      <h2 className="text-xl font-semibold mb-4 text-primary">
+    <div className='bg-white rounded-lg shadow-lg p-6'>
+      <h2 className='text-xl font-semibold mb-4 text-primary'>
         아이템 목록 (드래그하여 순서 변경)
       </h2>
 
       <DragDropContainer
         onReorder={handleReorder}
         items={items.map(item => item.id)}
-        className="space-y-3"
+        className='space-y-3'
       >
         {items.map((item, currentIndex) => (
           <DraggableItem
             key={item.id}
             id={item.id}
             index={currentIndex}
-            className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
+            className='bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow'
           >
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-                <span className="text-blue-600 font-semibold text-sm">
+            <div className='flex items-center space-x-3'>
+              <div className='w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center'>
+                <span className='text-blue-600 font-semibold text-sm'>
                   {item.id}
                 </span>
               </div>
-              <div className="flex-1">
-                <h3 className="font-medium text-primary">{item.title}</h3>
-                <p className="text-sm text-gray-500">{item.description}</p>
+              <div className='flex-1'>
+                <h3 className='font-medium text-primary'>{item.title}</h3>
+                <p className='text-sm text-gray-500'>{item.description}</p>
               </div>
-              <div className="text-gray-400">
+              <div className='text-gray-400'>
                 <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+                  className='w-5 h-5'
+                  fill='none'
+                  stroke='currentColor'
+                  viewBox='0 0 24 24'
                 >
                   <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                    strokeLinecap='round'
+                    strokeLinejoin='round'
                     strokeWidth={2}
-                    d="M4 8h16M4 16h16"
+                    d='M4 8h16M4 16h16'
                   />
                 </svg>
               </div>

@@ -42,62 +42,62 @@ const UserProfileCard = () => {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-lg p-6 max-w-md">
-      <h3 className="text-lg font-semibold mb-4">사용자 프로필 카드</h3>
+    <div className='bg-white rounded-lg shadow-lg p-6 max-w-md'>
+      <h3 className='text-lg font-semibold mb-4'>사용자 프로필 카드</h3>
       <button
         onClick={loadUser}
-        className="mb-4 px-4 py-2 bg-blue-500 text-primary rounded hover:bg-blue-600"
+        className='mb-4 px-4 py-2 bg-blue-500 text-primary rounded hover:bg-blue-600'
       >
         프로필 로드
       </button>
 
       <SectionLoader
-        sectionKey="userProfile"
+        sectionKey='userProfile'
         skeleton={
-          <div className="text-center">
-            <SkeletonAvatar size="LARGE" className="mx-auto mb-4" />
-            <Skeleton className="w-3/4 h-6 mx-auto mb-2" variant="text" />
-            <Skeleton className="w-1/2 h-4 mx-auto mb-4" variant="text" />
-            <SkeletonText lines={3} className="mb-4" />
-            <div className="flex justify-center space-x-6">
-              <div className="text-center">
-                <Skeleton className="w-8 h-6 mx-auto mb-1" variant="text" />
-                <Skeleton className="w-12 h-3" variant="text" />
+          <div className='text-center'>
+            <SkeletonAvatar size='LARGE' className='mx-auto mb-4' />
+            <Skeleton className='w-3/4 h-6 mx-auto mb-2' variant='text' />
+            <Skeleton className='w-1/2 h-4 mx-auto mb-4' variant='text' />
+            <SkeletonText lines={3} className='mb-4' />
+            <div className='flex justify-center space-x-6'>
+              <div className='text-center'>
+                <Skeleton className='w-8 h-6 mx-auto mb-1' variant='text' />
+                <Skeleton className='w-12 h-3' variant='text' />
               </div>
-              <div className="text-center">
-                <Skeleton className="w-8 h-6 mx-auto mb-1" variant="text" />
-                <Skeleton className="w-12 h-3" variant="text" />
+              <div className='text-center'>
+                <Skeleton className='w-8 h-6 mx-auto mb-1' variant='text' />
+                <Skeleton className='w-12 h-3' variant='text' />
               </div>
-              <div className="text-center">
-                <Skeleton className="w-8 h-6 mx-auto mb-1" variant="text" />
-                <Skeleton className="w-12 h-3" variant="text" />
+              <div className='text-center'>
+                <Skeleton className='w-8 h-6 mx-auto mb-1' variant='text' />
+                <Skeleton className='w-12 h-3' variant='text' />
               </div>
             </div>
           </div>
         }
       >
         {user && (
-          <div className="text-center">
+          <div className='text-center'>
             <img
               src={user.avatar}
               alt={user.name}
-              className="w-20 h-20 rounded-full mx-auto mb-4"
+              className='w-20 h-20 rounded-full mx-auto mb-4'
             />
-            <h4 className="text-xl font-semibold mb-1">{user.name}</h4>
-            <p className="text-primary mb-4">{user.role}</p>
-            <p className="text-primary mb-4">{user.bio}</p>
-            <div className="flex justify-center space-x-6">
-              <div className="text-center">
-                <div className="font-semibold">{user.stats.posts}</div>
-                <div className="text-sm text-primary">게시물</div>
+            <h4 className='text-xl font-semibold mb-1'>{user.name}</h4>
+            <p className='text-primary mb-4'>{user.role}</p>
+            <p className='text-primary mb-4'>{user.bio}</p>
+            <div className='flex justify-center space-x-6'>
+              <div className='text-center'>
+                <div className='font-semibold'>{user.stats.posts}</div>
+                <div className='text-sm text-primary'>게시물</div>
               </div>
-              <div className="text-center">
-                <div className="font-semibold">{user.stats.followers}</div>
-                <div className="text-sm text-primary">팔로워</div>
+              <div className='text-center'>
+                <div className='font-semibold'>{user.stats.followers}</div>
+                <div className='text-sm text-primary'>팔로워</div>
               </div>
-              <div className="text-center">
-                <div className="font-semibold">{user.stats.following}</div>
-                <div className="text-sm text-primary">팔로잉</div>
+              <div className='text-center'>
+                <div className='font-semibold'>{user.stats.following}</div>
+                <div className='text-sm text-primary'>팔로잉</div>
               </div>
             </div>
           </div>
@@ -162,32 +162,32 @@ const BlogPostList = () => {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-lg p-6">
-      <h3 className="text-lg font-semibold mb-4">블로그 포스트 목록</h3>
+    <div className='bg-white rounded-lg shadow-lg p-6'>
+      <h3 className='text-lg font-semibold mb-4'>블로그 포스트 목록</h3>
       <button
         onClick={loadPosts}
-        className="mb-4 px-4 py-2 bg-green-500 text-primary rounded hover:bg-green-600"
+        className='mb-4 px-4 py-2 bg-green-500 text-primary rounded hover:bg-green-600'
       >
         포스트 로드
       </button>
 
       <SectionLoader
-        sectionKey="blogPosts"
+        sectionKey='blogPosts'
         skeleton={
-          <div className="space-y-6">
+          <div className='space-y-6'>
             {Array.from({ length: 3 }).map((_, index) => (
-              <div key={index} className="flex gap-4">
+              <div key={index} className='flex gap-4'>
                 <Skeleton
-                  className="w-32 h-24 flex-shrink-0"
-                  variant="rectangular"
+                  className='w-32 h-24 flex-shrink-0'
+                  variant='rectangular'
                 />
-                <div className="flex-1">
-                  <Skeleton className="w-3/4 h-6 mb-2" variant="text" />
-                  <SkeletonText lines={2} className="mb-3" />
-                  <div className="flex items-center gap-4">
-                    <SkeletonAvatar size="SMALL" />
-                    <Skeleton className="w-20 h-4" variant="text" />
-                    <Skeleton className="w-16 h-4" variant="text" />
+                <div className='flex-1'>
+                  <Skeleton className='w-3/4 h-6 mb-2' variant='text' />
+                  <SkeletonText lines={2} className='mb-3' />
+                  <div className='flex items-center gap-4'>
+                    <SkeletonAvatar size='SMALL' />
+                    <Skeleton className='w-20 h-4' variant='text' />
+                    <Skeleton className='w-16 h-4' variant='text' />
                   </div>
                 </div>
               </div>
@@ -195,23 +195,23 @@ const BlogPostList = () => {
           </div>
         }
       >
-        <div className="space-y-6">
+        <div className='space-y-6'>
           {posts.map(post => (
             <article
               key={post.id}
-              className="flex gap-4 hover:bg-gray-50 p-2 rounded"
+              className='flex gap-4 hover:bg-gray-50 p-2 rounded'
             >
               <img
                 src={post.image}
                 alt={post.title}
-                className="w-32 h-24 object-cover rounded flex-shrink-0"
+                className='w-32 h-24 object-cover rounded flex-shrink-0'
               />
-              <div className="flex-1">
-                <h4 className="text-lg font-semibold mb-2">{post.title}</h4>
-                <p className="text-primary mb-3">{post.excerpt}</p>
-                <div className="flex items-center gap-4 text-sm text-gray-500">
-                  <div className="flex items-center gap-2">
-                    <SkeletonAvatar size="SMALL" />
+              <div className='flex-1'>
+                <h4 className='text-lg font-semibold mb-2'>{post.title}</h4>
+                <p className='text-primary mb-3'>{post.excerpt}</p>
+                <div className='flex items-center gap-4 text-sm text-gray-500'>
+                  <div className='flex items-center gap-2'>
+                    <SkeletonAvatar size='SMALL' />
                     <span>{post.author}</span>
                   </div>
                   <span>{post.date}</span>
@@ -257,34 +257,34 @@ const DashboardStats = () => {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-lg p-6">
-      <h3 className="text-lg font-semibold mb-4">대시보드 통계</h3>
+    <div className='bg-white rounded-lg shadow-lg p-6'>
+      <h3 className='text-lg font-semibold mb-4'>대시보드 통계</h3>
       <button
         onClick={loadStats}
-        className="mb-4 px-4 py-2 bg-purple-500 text-primary rounded hover:bg-purple-600"
+        className='mb-4 px-4 py-2 bg-purple-500 text-primary rounded hover:bg-purple-600'
       >
         통계 로드
       </button>
 
       <SectionLoader
-        sectionKey="dashboardStats"
+        sectionKey='dashboardStats'
         skeleton={
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className='grid grid-cols-2 lg:grid-cols-4 gap-4'>
             {Array.from({ length: 4 }).map((_, index) => (
-              <div key={index} className="p-4 border rounded-lg">
-                <Skeleton className="w-20 h-4 mb-2" variant="text" />
-                <Skeleton className="w-24 h-8 mb-2" variant="text" />
-                <Skeleton className="w-16 h-3" variant="text" />
+              <div key={index} className='p-4 border rounded-lg'>
+                <Skeleton className='w-20 h-4 mb-2' variant='text' />
+                <Skeleton className='w-24 h-8 mb-2' variant='text' />
+                <Skeleton className='w-16 h-3' variant='text' />
               </div>
             ))}
           </div>
         }
       >
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className='grid grid-cols-2 lg:grid-cols-4 gap-4'>
           {stats.map((stat, index) => (
-            <div key={index} className="p-4 border rounded-lg">
-              <h4 className="text-sm text-primary mb-1">{stat.title}</h4>
-              <div className="text-2xl font-bold mb-1">{stat.value}</div>
+            <div key={index} className='p-4 border rounded-lg'>
+              <h4 className='text-sm text-primary mb-1'>{stat.title}</h4>
+              <div className='text-2xl font-bold mb-1'>{stat.value}</div>
               <div
                 className={`text-sm ${stat.trend === 'up' ? 'text-green-600' : 'text-red-600'}`}
               >
@@ -356,32 +356,32 @@ const ProductGallery = () => {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-lg p-6">
-      <h3 className="text-lg font-semibold mb-4">상품 갤러리</h3>
+    <div className='bg-white rounded-lg shadow-lg p-6'>
+      <h3 className='text-lg font-semibold mb-4'>상품 갤러리</h3>
       <button
         onClick={loadProducts}
-        className="mb-4 px-4 py-2 bg-orange-500 text-primary rounded hover:bg-orange-600"
+        className='mb-4 px-4 py-2 bg-orange-500 text-primary rounded hover:bg-orange-600'
       >
         상품 로드
       </button>
 
       <SectionLoader
-        sectionKey="products"
+        sectionKey='products'
         skeleton={<SkeletonImageGrid rows={2} columns={3} />}
       >
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <div className='grid grid-cols-2 md:grid-cols-3 gap-4'>
           {products.map(product => (
             <div
               key={product.id}
-              className="border rounded-lg p-4 hover:shadow-md transition-shadow"
+              className='border rounded-lg p-4 hover:shadow-md transition-shadow'
             >
               <img
                 src={product.image}
                 alt={product.name}
-                className="w-full aspect-square object-cover rounded mb-3"
+                className='w-full aspect-square object-cover rounded mb-3'
               />
-              <h4 className="font-semibold mb-1">{product.name}</h4>
-              <p className="text-lg font-bold text-blue-600">{product.price}</p>
+              <h4 className='font-semibold mb-1'>{product.name}</h4>
+              <p className='text-lg font-bold text-blue-600'>{product.price}</p>
             </div>
           ))}
         </div>
@@ -438,38 +438,38 @@ const CommentList = () => {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-lg p-6">
-      <h3 className="text-lg font-semibold mb-4">댓글 목록</h3>
+    <div className='bg-white rounded-lg shadow-lg p-6'>
+      <h3 className='text-lg font-semibold mb-4'>댓글 목록</h3>
       <button
         onClick={loadComments}
-        className="mb-4 px-4 py-2 bg-indigo-500 text-primary rounded hover:bg-indigo-600"
+        className='mb-4 px-4 py-2 bg-indigo-500 text-primary rounded hover:bg-indigo-600'
       >
         댓글 로드
       </button>
 
       <SectionLoader
-        sectionKey="comments"
+        sectionKey='comments'
         skeleton={<SkeletonList items={3} />}
       >
-        <div className="space-y-4">
+        <div className='space-y-4'>
           {comments.map(comment => (
-            <div key={comment.id} className="flex gap-3">
+            <div key={comment.id} className='flex gap-3'>
               <img
                 src={comment.avatar}
                 alt={comment.author}
-                className="w-10 h-10 rounded-full"
+                className='w-10 h-10 rounded-full'
               />
-              <div className="flex-1">
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="font-semibold">{comment.author}</span>
-                  <span className="text-sm text-gray-500">{comment.time}</span>
+              <div className='flex-1'>
+                <div className='flex items-center gap-2 mb-1'>
+                  <span className='font-semibold'>{comment.author}</span>
+                  <span className='text-sm text-gray-500'>{comment.time}</span>
                 </div>
-                <p className="text-primary mb-2">{comment.content}</p>
-                <div className="flex items-center gap-4 text-sm text-gray-500">
-                  <button className="hover:text-red-500">
+                <p className='text-primary mb-2'>{comment.content}</p>
+                <div className='flex items-center gap-4 text-sm text-gray-500'>
+                  <button className='hover:text-red-500'>
                     👍 {comment.likes}
                   </button>
-                  <button className="hover:text-blue-500">답글</button>
+                  <button className='hover:text-blue-500'>답글</button>
                 </div>
               </div>
             </div>
@@ -494,11 +494,11 @@ const SimpleLoadingExample = () => {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-lg p-6">
-      <h3 className="text-lg font-semibold mb-4">간단한 로딩 예시</h3>
+    <div className='bg-white rounded-lg shadow-lg p-6'>
+      <h3 className='text-lg font-semibold mb-4'>간단한 로딩 예시</h3>
       <button
         onClick={loadData}
-        className="mb-4 px-4 py-2 bg-red-500 text-primary rounded hover:bg-red-600"
+        className='mb-4 px-4 py-2 bg-red-500 text-primary rounded hover:bg-red-600'
       >
         데이터 로드
       </button>
@@ -506,15 +506,15 @@ const SimpleLoadingExample = () => {
       <LoadingWrapper
         isLoading={isLoading}
         skeleton={
-          <div className="space-y-3">
-            <Skeleton className="w-full h-4" variant="text" />
-            <Skeleton className="w-3/4 h-4" variant="text" />
-            <Skeleton className="w-1/2 h-4" variant="text" />
+          <div className='space-y-3'>
+            <Skeleton className='w-full h-4' variant='text' />
+            <Skeleton className='w-3/4 h-4' variant='text' />
+            <Skeleton className='w-1/2 h-4' variant='text' />
           </div>
         }
       >
-        <div className="p-4 bg-gray-50 rounded">
-          <p className="text-primary">{data}</p>
+        <div className='p-4 bg-gray-50 rounded'>
+          <p className='text-primary'>{data}</p>
         </div>
       </LoadingWrapper>
     </div>
@@ -524,13 +524,13 @@ const SimpleLoadingExample = () => {
 // 메인 컴포넌트
 const SkeletonExamplesContent = () => {
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="max-w-7xl mx-auto px-4">
-        <h1 className="text-3xl font-bold text-primary mb-8 text-center">
+    <div className='min-h-screen bg-gray-50 py-8'>
+      <div className='max-w-7xl mx-auto px-4'>
+        <h1 className='text-3xl font-bold text-primary mb-8 text-center'>
           스켈레톤 UI 적용 예시
         </h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
           <UserProfileCard />
           <BlogPostList />
           <DashboardStats />
@@ -539,9 +539,9 @@ const SkeletonExamplesContent = () => {
           <SimpleLoadingExample />
         </div>
 
-        <div className="mt-8 bg-white rounded-lg shadow-lg p-6">
-          <h2 className="text-xl font-semibold mb-4">사용법 가이드</h2>
-          <div className="text-primary space-y-2">
+        <div className='mt-8 bg-white rounded-lg shadow-lg p-6'>
+          <h2 className='text-xl font-semibold mb-4'>사용법 가이드</h2>
+          <div className='text-primary space-y-2'>
             <p>
               • <strong>SectionLoader</strong>: 각 섹션별로 독립적인 로딩 상태
               관리

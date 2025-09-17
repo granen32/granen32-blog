@@ -15,7 +15,7 @@ import {
   SortableContext,
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 import { cn } from '@/utils/cn';
 
@@ -30,7 +30,7 @@ interface DragDropContainerProps {
   items?: string[];
 }
 
-export const DragDropContainer: React.FC<DragDropContainerProps> = ({
+export const DragDropContainer = ({
   children,
   onReorder,
   onDrop,
@@ -39,7 +39,7 @@ export const DragDropContainer: React.FC<DragDropContainerProps> = ({
   className,
   direction = 'vertical',
   items = [],
-}) => {
+}: DragDropContainerProps) => {
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {

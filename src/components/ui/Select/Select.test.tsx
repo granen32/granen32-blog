@@ -21,9 +21,9 @@ describe('Select', () => {
   it('renders correctly with label', () => {
     render(
       <Select
-        label="테스트 라벨"
+        label='테스트 라벨'
         options={mockOptions}
-        placeholder="옵션을 선택해주세요"
+        placeholder='옵션을 선택해주세요'
       />
     );
 
@@ -32,13 +32,13 @@ describe('Select', () => {
   });
 
   it('renders without label', () => {
-    render(<Select options={mockOptions} placeholder="옵션을 선택해주세요" />);
+    render(<Select options={mockOptions} placeholder='옵션을 선택해주세요' />);
 
     expect(screen.getByText('옵션을 선택해주세요')).toBeInTheDocument();
   });
 
   it('shows required indicator when required prop is true', () => {
-    render(<Select label="필수 선택" options={mockOptions} required />);
+    render(<Select label='필수 선택' options={mockOptions} required />);
 
     expect(screen.getByText('*')).toBeInTheDocument();
   });
@@ -46,9 +46,9 @@ describe('Select', () => {
   it('displays error message when error prop is provided', () => {
     render(
       <Select
-        label="에러 테스트"
+        label='에러 테스트'
         options={mockOptions}
-        error="필수 항목입니다"
+        error='필수 항목입니다'
       />
     );
 
@@ -58,9 +58,9 @@ describe('Select', () => {
   it('displays helper text when helperText prop is provided', () => {
     render(
       <Select
-        label="도움말 테스트"
+        label='도움말 테스트'
         options={mockOptions}
-        helperText="도움말 텍스트입니다"
+        helperText='도움말 텍스트입니다'
       />
     );
 
@@ -68,7 +68,7 @@ describe('Select', () => {
   });
 
   it('is disabled when disabled prop is true', () => {
-    render(<Select label="비활성화 테스트" options={mockOptions} disabled />);
+    render(<Select label='비활성화 테스트' options={mockOptions} disabled />);
 
     const selectTrigger = screen.getByRole('combobox');
     expect(selectTrigger).toHaveAttribute('tabIndex', '-1');
@@ -78,9 +78,9 @@ describe('Select', () => {
     const user = userEvent.setup();
     render(
       <Select
-        label="드롭다운 테스트"
+        label='드롭다운 테스트'
         options={mockOptions}
-        placeholder="옵션을 선택해주세요"
+        placeholder='옵션을 선택해주세요'
       />
     );
 
@@ -100,9 +100,9 @@ describe('Select', () => {
 
     render(
       <Select
-        label="변경 테스트"
+        label='변경 테스트'
         options={mockOptions}
-        placeholder="옵션을 선택해주세요"
+        placeholder='옵션을 선택해주세요'
         onChange={mockOnChange}
       />
     );
@@ -126,9 +126,9 @@ describe('Select', () => {
 
     render(
       <Select
-        label="선택 표시 테스트"
+        label='선택 표시 테스트'
         options={mockOptions}
-        placeholder="옵션을 선택해주세요"
+        placeholder='옵션을 선택해주세요'
         onChange={mockOnChange}
       />
     );
@@ -152,9 +152,9 @@ describe('Select', () => {
 
     render(
       <Select
-        label="설명 테스트"
+        label='설명 테스트'
         options={mockOptions}
-        placeholder="옵션을 선택해주세요"
+        placeholder='옵션을 선택해주세요'
       />
     );
 
@@ -171,9 +171,9 @@ describe('Select', () => {
 
     render(
       <Select
-        label="비활성화 옵션 테스트"
+        label='비활성화 옵션 테스트'
         options={mockOptions}
-        placeholder="옵션을 선택해주세요"
+        placeholder='옵션을 선택해주세요'
       />
     );
 
@@ -195,9 +195,9 @@ describe('Select', () => {
     render(
       <div>
         <Select
-          label="외부 클릭 테스트"
+          label='외부 클릭 테스트'
           options={mockOptions}
-          placeholder="옵션을 선택해주세요"
+          placeholder='옵션을 선택해주세요'
         />
         <button>외부 버튼</button>
       </div>
@@ -223,9 +223,9 @@ describe('Select', () => {
 
     render(
       <Select
-        label="키보드 테스트"
+        label='키보드 테스트'
         options={mockOptions}
-        placeholder="옵션을 선택해주세요"
+        placeholder='옵션을 선택해주세요'
       />
     );
 
@@ -252,9 +252,9 @@ describe('Select', () => {
 
     render(
       <Select
-        label="검색 테스트"
+        label='검색 테스트'
         options={userOptions}
-        placeholder="사용자를 검색해주세요"
+        placeholder='사용자를 검색해주세요'
         searchable
       />
     );
@@ -280,9 +280,9 @@ describe('Select', () => {
 
     render(
       <Select
-        label="검색 결과 없음 테스트"
+        label='검색 결과 없음 테스트'
         options={userOptions}
-        placeholder="사용자를 검색해주세요"
+        placeholder='사용자를 검색해주세요'
         searchable
       />
     );
@@ -307,9 +307,9 @@ describe('Select', () => {
 
     render(
       <Select
-        label="제어된 컴포넌트 테스트"
+        label='제어된 컴포넌트 테스트'
         options={mockOptions}
-        value="option1"
+        value='option1'
         onChange={mockOnChange}
       />
     );
@@ -320,9 +320,9 @@ describe('Select', () => {
   it('works as uncontrolled component with defaultValue', () => {
     render(
       <Select
-        label="비제어 컴포넌트 테스트"
+        label='비제어 컴포넌트 테스트'
         options={mockOptions}
-        defaultValue="option2"
+        defaultValue='option2'
       />
     );
 
@@ -332,9 +332,9 @@ describe('Select', () => {
   it('applies custom className', () => {
     render(
       <Select
-        label="커스텀 클래스 테스트"
+        label='커스텀 클래스 테스트'
         options={mockOptions}
-        className="custom-select"
+        className='custom-select'
       />
     );
 
@@ -347,9 +347,9 @@ describe('Select', () => {
   it('has proper ARIA attributes', () => {
     render(
       <Select
-        label="접근성 테스트"
+        label='접근성 테스트'
         options={mockOptions}
-        placeholder="옵션을 선택해주세요"
+        placeholder='옵션을 선택해주세요'
       />
     );
 
@@ -364,9 +364,9 @@ describe('Select', () => {
 
     render(
       <Select
-        label="ARIA 업데이트 테스트"
+        label='ARIA 업데이트 테스트'
         options={mockOptions}
-        placeholder="옵션을 선택해주세요"
+        placeholder='옵션을 선택해주세요'
       />
     );
 
@@ -384,9 +384,9 @@ describe('Select', () => {
 
     render(
       <Select
-        label="체크마크 테스트"
+        label='체크마크 테스트'
         options={mockOptions}
-        placeholder="옵션을 선택해주세요"
+        placeholder='옵션을 선택해주세요'
         onChange={mockOnChange}
       />
     );

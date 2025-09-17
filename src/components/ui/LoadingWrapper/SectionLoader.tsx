@@ -1,7 +1,6 @@
 import React, { createContext, ReactNode, useContext, useState } from 'react';
 
-import { Skeleton } from '../Skeleton';
-
+import { Skeleton } from '@/components/ui/Skeleton';
 import { cn } from '@/utils/cn';
 
 // 로딩 상태를 관리하는 컨텍스트
@@ -54,20 +53,20 @@ export interface SectionLoaderProps {
   fallback?: ReactNode;
 }
 
-export const SectionLoader: React.FC<SectionLoaderProps> = ({
+export const SectionLoader = ({
   sectionKey,
   children,
   skeleton,
   className,
   fallback,
-}) => {
+}: SectionLoaderProps) => {
   const { loadingStates } = useLoading();
   const isLoading = loadingStates[sectionKey] || false;
 
   if (isLoading) {
     return (
       <div className={cn('animate-pulse', className)}>
-        {skeleton || fallback || <Skeleton className="w-full h-32" />}
+        {skeleton || fallback || <Skeleton className='w-full h-32' />}
       </div>
     );
   }

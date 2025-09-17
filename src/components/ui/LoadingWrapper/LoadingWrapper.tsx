@@ -1,7 +1,6 @@
 import React from 'react';
 
-import { Skeleton } from '../Skeleton';
-
+import { Skeleton } from '@/components/ui/Skeleton';
 import { cn } from '@/utils/cn';
 
 export interface LoadingWrapperProps {
@@ -12,17 +11,17 @@ export interface LoadingWrapperProps {
   fallback?: React.ReactNode;
 }
 
-export const LoadingWrapper: React.FC<LoadingWrapperProps> = ({
+export const LoadingWrapper = ({
   isLoading,
   children,
   skeleton,
   className,
   fallback,
-}) => {
+}: LoadingWrapperProps) => {
   if (isLoading) {
     return (
       <div className={cn('animate-pulse', className)}>
-        {skeleton || fallback || <Skeleton className="w-full h-32" />}
+        {skeleton || fallback || <Skeleton className='w-full h-32' />}
       </div>
     );
   }

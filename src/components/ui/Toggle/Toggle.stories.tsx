@@ -1,5 +1,5 @@
 // @ts-ignore
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs';
 
 import { Toggle } from './index';
 
@@ -61,21 +61,21 @@ export const Disabled: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <div className="flex flex-col gap-4">
-      <Toggle size={CommonSize.SMALL} label="Small" />
-      <Toggle size={CommonSize.MEDIUM} label="Medium" />
-      <Toggle size={CommonSize.LARGE} label="Large" />
+    <div className='flex flex-col gap-4'>
+      <Toggle size={CommonSize.SMALL} label='Small' />
+      <Toggle size={CommonSize.MEDIUM} label='Medium' />
+      <Toggle size={CommonSize.LARGE} label='Large' />
     </div>
   ),
 };
 
 export const Variants: Story = {
   render: () => (
-    <div className="flex flex-col gap-4">
-      <Toggle variant={ColorVariant.PRIMARY} label="Default" checked />
-      <Toggle variant={ColorVariant.SUCCESS} label="Success" checked />
-      <Toggle variant={ColorVariant.WARNING} label="Warning" checked />
-      <Toggle variant={ColorVariant.ERROR} label="Danger" checked />
+    <div className='flex flex-col gap-4'>
+      <Toggle variant={ColorVariant.PRIMARY} label='Default' checked />
+      <Toggle variant={ColorVariant.SUCCESS} label='Success' checked />
+      <Toggle variant={ColorVariant.WARNING} label='Warning' checked />
+      <Toggle variant={ColorVariant.ERROR} label='Danger' checked />
     </div>
   ),
 };

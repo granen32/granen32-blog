@@ -25,7 +25,7 @@ describe('ProgressBar', () => {
   });
 
   it('라벨이 표시된다', () => {
-    render(<ProgressBar value={50} showLabel label="테스트 진행률" />);
+    render(<ProgressBar value={50} showLabel label='테스트 진행률' />);
 
     expect(screen.getByText('테스트 진행률')).toBeInTheDocument();
   });
@@ -37,7 +37,7 @@ describe('ProgressBar', () => {
   });
 
   it('라벨과 퍼센트가 모두 표시된다', () => {
-    render(<ProgressBar value={60} showLabel showPercentage label="진행률" />);
+    render(<ProgressBar value={60} showLabel showPercentage label='진행률' />);
 
     expect(screen.getByText('진행률')).toBeInTheDocument();
     expect(screen.getByText('60%')).toBeInTheDocument();
@@ -104,21 +104,21 @@ describe('ProgressBar', () => {
   });
 
   it('커스텀 클래스명이 올바르게 적용된다', () => {
-    render(<ProgressBar value={50} className="custom-class" />);
+    render(<ProgressBar value={50} className='custom-class' />);
 
     const container = screen.getByRole('progressbar').parentElement;
     expect(container).toHaveClass('custom-class');
   });
 
   it('ID가 올바르게 설정된다', () => {
-    render(<ProgressBar value={50} id="test-progress" />);
+    render(<ProgressBar value={50} id='test-progress' />);
 
     const progressBar = screen.getByRole('progressbar');
     expect(progressBar).toHaveAttribute('id', 'test-progress');
   });
 
   it('접근성 속성이 올바르게 설정된다', () => {
-    render(<ProgressBar value={50} label="테스트 진행률" />);
+    render(<ProgressBar value={50} label='테스트 진행률' />);
 
     const progressBar = screen.getByRole('progressbar');
     expect(progressBar).toHaveAttribute('aria-label', '테스트 진행률');

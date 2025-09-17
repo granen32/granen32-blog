@@ -18,7 +18,7 @@ interface LocaleProviderProps {
 /**
  * 언어 상태를 전역으로 관리하는 Provider 컴포넌트
  */
-export const LocaleProvider: React.FC<LocaleProviderProps> = ({ children }) => {
+export const LocaleProvider = ({ children }: LocaleProviderProps) => {
   const pathname = usePathname();
   const { setLocale } = useLocaleStore();
 

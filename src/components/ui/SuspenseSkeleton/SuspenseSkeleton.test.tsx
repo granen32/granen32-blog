@@ -22,7 +22,7 @@ const AsyncComponent = ({
   if (delay > 0) {
     throw new Promise(resolve => setTimeout(resolve, delay));
   }
-  return <div data-testid="async-content">{content}</div>;
+  return <div data-testid='async-content'>{content}</div>;
 };
 
 // 에러 컴포넌트 모킹
@@ -33,7 +33,7 @@ const ErrorComponent = () => {
 describe('SuspenseSkeleton', () => {
   it('기본 렌더링이 올바르게 작동한다', () => {
     render(
-      <SuspenseSkeleton type="custom">
+      <SuspenseSkeleton type='custom'>
         <AsyncComponent delay={0} />
       </SuspenseSkeleton>
     );
@@ -43,7 +43,7 @@ describe('SuspenseSkeleton', () => {
 
   it('로딩 중일 때 스켈레톤이 표시된다', () => {
     render(
-      <SuspenseSkeleton type="custom">
+      <SuspenseSkeleton type='custom'>
         <AsyncComponent delay={1000} />
       </SuspenseSkeleton>
     );
@@ -55,11 +55,11 @@ describe('SuspenseSkeleton', () => {
 
   it('커스텀 fallback이 올바르게 표시된다', () => {
     const customFallback = (
-      <div data-testid="custom-fallback">커스텀 로딩...</div>
+      <div data-testid='custom-fallback'>커스텀 로딩...</div>
     );
 
     render(
-      <SuspenseSkeleton type="custom" fallback={customFallback}>
+      <SuspenseSkeleton type='custom' fallback={customFallback}>
         <AsyncComponent delay={1000} />
       </SuspenseSkeleton>
     );
@@ -69,7 +69,7 @@ describe('SuspenseSkeleton', () => {
 
   it('다양한 타입의 스켈레톤이 올바르게 렌더링된다', () => {
     const { rerender } = render(
-      <SuspenseSkeleton type="card">
+      <SuspenseSkeleton type='card'>
         <AsyncComponent delay={1000} />
       </SuspenseSkeleton>
     );
@@ -78,7 +78,7 @@ describe('SuspenseSkeleton', () => {
     expect(document.querySelector('.p-4.border')).toBeInTheDocument();
 
     rerender(
-      <SuspenseSkeleton type="avatar">
+      <SuspenseSkeleton type='avatar'>
         <AsyncComponent delay={1000} />
       </SuspenseSkeleton>
     );
@@ -87,7 +87,7 @@ describe('SuspenseSkeleton', () => {
     expect(document.querySelector('.rounded-full')).toBeInTheDocument();
 
     rerender(
-      <SuspenseSkeleton type="text">
+      <SuspenseSkeleton type='text'>
         <AsyncComponent delay={1000} />
       </SuspenseSkeleton>
     );
@@ -99,7 +99,7 @@ describe('SuspenseSkeleton', () => {
   it('카드 옵션이 올바르게 적용된다', () => {
     render(
       <SuspenseSkeleton
-        type="card"
+        type='card'
         cardOptions={{
           showImage: false,
           showTitle: true,
@@ -122,7 +122,7 @@ describe('SuspenseSkeleton', () => {
 
   it('아바타 옵션이 올바르게 적용된다', () => {
     const { rerender } = render(
-      <SuspenseSkeleton type="avatar" avatarOptions={{ size: 'SMALL' }}>
+      <SuspenseSkeleton type='avatar' avatarOptions={{ size: 'SMALL' }}>
         <AsyncComponent delay={1000} />
       </SuspenseSkeleton>
     );
@@ -130,7 +130,7 @@ describe('SuspenseSkeleton', () => {
     expect(document.querySelector('.w-8.h-8')).toBeInTheDocument();
 
     rerender(
-      <SuspenseSkeleton type="avatar" avatarOptions={{ size: 'LARGE' }}>
+      <SuspenseSkeleton type='avatar' avatarOptions={{ size: 'LARGE' }}>
         <AsyncComponent delay={1000} />
       </SuspenseSkeleton>
     );
@@ -141,7 +141,7 @@ describe('SuspenseSkeleton', () => {
   it('텍스트 옵션이 올바르게 적용된다', () => {
     render(
       <SuspenseSkeleton
-        type="text"
+        type='text'
         textOptions={{ lines: 5, lastLineWidth: 'w-1/2' }}
       >
         <AsyncComponent delay={1000} />
@@ -155,7 +155,7 @@ describe('SuspenseSkeleton', () => {
 
   it('테이블 옵션이 올바르게 적용된다', () => {
     render(
-      <SuspenseSkeleton type="table" tableOptions={{ rows: 3, columns: 2 }}>
+      <SuspenseSkeleton type='table' tableOptions={{ rows: 3, columns: 2 }}>
         <AsyncComponent delay={1000} />
       </SuspenseSkeleton>
     );
@@ -168,7 +168,7 @@ describe('SuspenseSkeleton', () => {
   it('이미지 그리드 옵션이 올바르게 적용된다', () => {
     render(
       <SuspenseSkeleton
-        type="imageGrid"
+        type='imageGrid'
         imageGridOptions={{ rows: 2, columns: 4 }}
       >
         <AsyncComponent delay={1000} />
@@ -183,7 +183,7 @@ describe('SuspenseSkeleton', () => {
   it('리스트 옵션이 올바르게 적용된다', () => {
     render(
       <SuspenseSkeleton
-        type="list"
+        type='list'
         listOptions={{ items: 3, showAvatar: false }}
       >
         <AsyncComponent delay={1000} />
@@ -269,8 +269,8 @@ describe('편의 컴포넌트들', () => {
 describe('비동기 동작', () => {
   it('로딩이 완료되면 실제 콘텐츠가 표시된다', async () => {
     render(
-      <SuspenseSkeleton type="custom">
-        <AsyncComponent delay={100} content="완료된 콘텐츠" />
+      <SuspenseSkeleton type='custom'>
+        <AsyncComponent delay={100} content='완료된 콘텐츠' />
       </SuspenseSkeleton>
     );
 
@@ -291,11 +291,11 @@ describe('비동기 동작', () => {
   it('여러 개의 비동기 컴포넌트가 독립적으로 작동한다', async () => {
     render(
       <div>
-        <SuspenseSkeleton type="text">
-          <AsyncComponent delay={50} content="빠른 로딩" />
+        <SuspenseSkeleton type='text'>
+          <AsyncComponent delay={50} content='빠른 로딩' />
         </SuspenseSkeleton>
-        <SuspenseSkeleton type="text">
-          <AsyncComponent delay={200} content="느린 로딩" />
+        <SuspenseSkeleton type='text'>
+          <AsyncComponent delay={200} content='느린 로딩' />
         </SuspenseSkeleton>
       </div>
     );
@@ -324,7 +324,7 @@ describe('에러 처리', () => {
 
     expect(() => {
       render(
-        <SuspenseSkeleton type="custom">
+        <SuspenseSkeleton type='custom'>
           <ErrorComponent />
         </SuspenseSkeleton>
       );

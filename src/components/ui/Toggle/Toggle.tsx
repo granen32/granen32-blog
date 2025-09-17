@@ -108,7 +108,7 @@ const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
     return (
       <div className={cn('flex flex-col gap-1', className)}>
         {label && (
-          <label htmlFor={id} className="text-sm font-medium text-primary ">
+          <label htmlFor={id} className='text-sm font-medium text-primary '>
             {label}
           </label>
         )}
@@ -116,8 +116,8 @@ const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
         <button
           ref={ref}
           id={id}
-          type="button"
-          role="switch"
+          type='button'
+          role='switch'
           aria-checked={currentChecked}
           aria-label={label || 'Toggle'}
           disabled={disabled}
@@ -141,7 +141,7 @@ const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
           />
         </button>
 
-        {helperText && <p className="text-xs text-gray-500 ">{helperText}</p>}
+        {helperText && <p className='text-xs text-gray-500 '>{helperText}</p>}
       </div>
     );
   }

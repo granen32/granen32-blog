@@ -122,9 +122,9 @@ export function CheckBox({
           >
             {/* 실제 체크박스 (접근성/폼 연동) */}
             <input
-              type="checkbox"
+              type='checkbox'
               name={name}
-              className="sr-only"
+              className='sr-only'
               checked={checked}
               onClick={() => toggle(opt.value, isDisabled)}
               disabled={isDisabled}
@@ -151,13 +151,13 @@ export function CheckBox({
                   sizeClass.icon,
                   checked ? 'opacity-100' : 'opacity-0'
                 )}
-                viewBox="0 0 20 20"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
+                viewBox='0 0 20 20'
+                fill='none'
+                xmlns='http://www.w3.org/2000/svg'
               >
                 <path
-                  d="M16.704 5.291a1 1 0 010 1.418l-7.25 7.25a1 1 0 01-1.414 0l-3.25-3.25a1 1 0 111.414-1.414l2.543 2.543 6.543-6.543a1 1 0 011.414 0z"
-                  fill="white"
+                  d='M16.704 5.291a1 1 0 010 1.418l-7.25 7.25a1 1 0 01-1.414 0l-3.25-3.25a1 1 0 111.414-1.414l2.543 2.543 6.543-6.543a1 1 0 011.414 0z'
+                  fill='white'
                 />
               </svg>
             </span>

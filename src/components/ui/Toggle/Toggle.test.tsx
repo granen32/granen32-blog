@@ -6,7 +6,7 @@ import { ColorVariant, CommonSize } from '@/constant/ui/common';
 
 describe('Toggle', () => {
   it('renders correctly', () => {
-    render(<Toggle label="Test Toggle" />);
+    render(<Toggle label='Test Toggle' />);
     expect(screen.getByRole('switch')).toBeInTheDocument();
     expect(screen.getByText('Test Toggle')).toBeInTheDocument();
   });
@@ -61,7 +61,7 @@ describe('Toggle', () => {
   });
 
   it('renders helper text when provided', () => {
-    render(<Toggle helperText="This is helper text" />);
+    render(<Toggle helperText='This is helper text' />);
     expect(screen.getByText('This is helper text')).toBeInTheDocument();
   });
 

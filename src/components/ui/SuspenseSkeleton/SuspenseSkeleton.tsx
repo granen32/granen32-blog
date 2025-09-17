@@ -81,9 +81,9 @@ const renderSkeleton = (
     case 'custom':
       return (
         <div className={cn('animate-pulse', className)}>
-          <div className="bg-gray-200  rounded h-4 w-full mb-2" />
-          <div className="bg-gray-200  rounded h-4 w-3/4 mb-2" />
-          <div className="bg-gray-200  rounded h-4 w-1/2" />
+          <div className='bg-gray-200  rounded h-4 w-full mb-2' />
+          <div className='bg-gray-200  rounded h-4 w-3/4 mb-2' />
+          <div className='bg-gray-200  rounded h-4 w-1/2' />
         </div>
       );
     default:
@@ -92,7 +92,7 @@ const renderSkeleton = (
 };
 
 // SuspenseSkeleton 메인 컴포넌트
-export const SuspenseSkeleton: React.FC<SuspenseSkeletonProps> = ({
+export const SuspenseSkeleton = ({
   type = 'custom',
   children,
   fallback,
@@ -103,7 +103,7 @@ export const SuspenseSkeleton: React.FC<SuspenseSkeletonProps> = ({
   tableOptions,
   imageGridOptions,
   listOptions,
-}) => {
+}: SuspenseSkeletonProps) => {
   // 타입별 옵션 매핑
   const getOptions = () => {
     switch (type) {
@@ -134,27 +134,27 @@ export const SuspenseSkeleton: React.FC<SuspenseSkeletonProps> = ({
 // 편의를 위한 개별 컴포넌트들
 export const SuspenseCard: React.FC<
   Omit<SuspenseSkeletonProps, 'type'>
-> = props => <SuspenseSkeleton type="card" {...props} />;
+> = props => <SuspenseSkeleton type='card' {...props} />;
 
 export const SuspenseAvatar: React.FC<
   Omit<SuspenseSkeletonProps, 'type'>
-> = props => <SuspenseSkeleton type="avatar" {...props} />;
+> = props => <SuspenseSkeleton type='avatar' {...props} />;
 
 export const SuspenseText: React.FC<
   Omit<SuspenseSkeletonProps, 'type'>
-> = props => <SuspenseSkeleton type="text" {...props} />;
+> = props => <SuspenseSkeleton type='text' {...props} />;
 
 export const SuspenseTable: React.FC<
   Omit<SuspenseSkeletonProps, 'type'>
-> = props => <SuspenseSkeleton type="table" {...props} />;
+> = props => <SuspenseSkeleton type='table' {...props} />;
 
 export const SuspenseImageGrid: React.FC<
   Omit<SuspenseSkeletonProps, 'type'>
-> = props => <SuspenseSkeleton type="imageGrid" {...props} />;
+> = props => <SuspenseSkeleton type='imageGrid' {...props} />;
 
 export const SuspenseList: React.FC<
   Omit<SuspenseSkeletonProps, 'type'>
-> = props => <SuspenseSkeleton type="list" {...props} />;
+> = props => <SuspenseSkeleton type='list' {...props} />;
 
 // 에러 바운더리와 함께 사용할 수 있는 컴포넌트
 export interface SuspenseWithErrorBoundaryProps extends SuspenseSkeletonProps {

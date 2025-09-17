@@ -89,129 +89,127 @@ const SelectExample = () => {
     selectRef.current?.focus();
   };
   return (
-    <div className="min-h-screen bg-black  py-8">
-      <div className="max-w-2xl mx-auto px-4">
-        <h1 className="text-3xl font-bold text-black  mb-8">
-          Select 컴포넌트 테스트
-        </h1>
+    <div className='min-h-screen py-8'>
+      <div className='max-w-2xl mx-auto px-4'>
+        <h1 className='text-3xl font-bold mb-8'>Select 컴포넌트 테스트</h1>
 
-        <div className="space-y-8">
+        <div className='space-y-8'>
           {/* 기본 Select */}
-          <div className="bg-white  p-6 rounded-lg shadow">
-            <h2 className="text-xl font-semibold text-black  mb-4">
+          <div className='bg-white  p-6 rounded-lg shadow'>
+            <h2 className='text-xl font-semibold text-black  mb-4'>
               기본 Select
             </h2>
             <Select
               ref={selectRef}
-              label="국가 선택"
+              label='국가 선택'
               options={countryOptions}
-              placeholder="국가를 선택해주세요"
+              placeholder='국가를 선택해주세요'
               onChange={handleCountryChange}
-              helperText="원하는 국가를 선택해주세요"
+              helperText='원하는 국가를 선택해주세요'
             />
             <button
               onClick={handleFocus}
-              className="mt-4 px-4 py-2 bg-blue-500 text-black rounded hover:bg-blue-600"
+              className='mt-4 px-4 py-2 bg-blue-500 text-black rounded hover:bg-blue-600'
             >
               Select에 포커스
             </button>
           </div>
 
           {/* 필수 입력 Select */}
-          <div className="bg-white  p-6 rounded-lg shadow">
-            <h2 className="text-xl font-semibold text-black  mb-4">
+          <div className='bg-white  p-6 rounded-lg shadow'>
+            <h2 className='text-xl font-semibold text-black  mb-4'>
               필수 입력 Select
             </h2>
             <Select
-              label="상태 선택"
+              label='상태 선택'
               options={statusOptions}
-              placeholder="상태를 선택해주세요"
+              placeholder='상태를 선택해주세요'
               required
               onChange={handleStatusRequiredChange}
-              helperText="현재 상태를 선택해주세요"
+              helperText='현재 상태를 선택해주세요'
             />
           </div>
 
           {/* 에러 상태 Select */}
-          <div className="bg-white  p-6 rounded-lg shadow">
-            <h2 className="text-xl font-semibold text-black  mb-4">
+          <div className='bg-white  p-6 rounded-lg shadow'>
+            <h2 className='text-xl font-semibold text-black  mb-4'>
               에러 상태 Select
             </h2>
             <Select
-              label="카테고리 선택"
+              label='카테고리 선택'
               options={countryOptions}
-              placeholder="카테고리를 선택해주세요"
-              error="필수 항목입니다"
+              placeholder='카테고리를 선택해주세요'
+              error='필수 항목입니다'
               required
               onChange={handleCategoryErrorChange}
             />
           </div>
 
           {/* 비활성화된 Select */}
-          <div className="bg-white  p-6 rounded-lg shadow">
-            <h2 className="text-xl font-semibold text-black  mb-4">
+          <div className='bg-white  p-6 rounded-lg shadow'>
+            <h2 className='text-xl font-semibold text-black  mb-4'>
               비활성화된 Select
             </h2>
             <Select
-              label="비활성화된 Select"
+              label='비활성화된 Select'
               options={countryOptions}
-              placeholder="비활성화된 상태"
+              placeholder='비활성화된 상태'
               disabled
             />
           </div>
 
           {/* 제어된 Select */}
-          <div className="bg-white  p-6 rounded-lg shadow">
-            <h2 className="text-xl font-semibold text-black  mb-4">
+          <div className='bg-white  p-6 rounded-lg shadow'>
+            <h2 className='text-xl font-semibold text-black  mb-4'>
               제어된 Select
             </h2>
             <Select
-              label="제어된 Select"
+              label='제어된 Select'
               options={countryOptions}
               value={selectedValue}
               onChange={handleControlledChange}
-              placeholder="값이 제어되는 Select"
+              placeholder='값이 제어되는 Select'
             />
           </div>
 
           {/* 검색 가능한 Select */}
-          <div className="bg-white  p-6 rounded-lg shadow">
-            <h2 className="text-xl font-semibold text-black  mb-4">
+          <div className='bg-white  p-6 rounded-lg shadow'>
+            <h2 className='text-xl font-semibold text-black  mb-4'>
               검색 가능한 Select
             </h2>
             <Select
-              label="사용자 검색"
+              label='사용자 검색'
               options={userOptions}
-              placeholder="사용자를 검색하여 선택해주세요"
+              placeholder='사용자를 검색하여 선택해주세요'
               searchable
               onChange={handleSearchableChange}
-              helperText="이름으로 검색할 수 있습니다"
+              helperText='이름으로 검색할 수 있습니다'
             />
           </div>
 
           {/* 설명이 있는 Select */}
-          <div className="bg-white  p-6 rounded-lg shadow">
-            <h2 className="text-xl font-semibold text-black  mb-4">
+          <div className='bg-white  p-6 rounded-lg shadow'>
+            <h2 className='text-xl font-semibold text-black  mb-4'>
               설명이 있는 Select
             </h2>
             <Select
-              label="담당자 선택"
+              label='담당자 선택'
               options={userOptions}
-              placeholder="담당자를 선택해주세요"
-              helperText="프로젝트 담당자를 선택해주세요"
+              placeholder='담당자를 선택해주세요'
+              helperText='프로젝트 담당자를 선택해주세요'
               searchable
               onChange={handleWithDescChange}
             />
           </div>
         </div>
         {selectedOption && (
-          <div className="mt-4 p-4 bg-gray-100  rounded">
-            <p className="text-sm text-black ">
-              선택된 값: <span className="font-medium">{selectedValue}</span>
+          <div className='mt-4 p-4 bg-gray-100  rounded'>
+            <p className='text-sm text-black '>
+              선택된 값: <span className='font-medium'>{selectedValue}</span>
             </p>
-            <p className="text-sm text-black ">
+            <p className='text-sm text-black '>
               선택된 옵션:{' '}
-              <span className="font-medium">{selectedOption.name}</span>
+              <span className='font-medium'>{selectedOption.name}</span>
             </p>
           </div>
         )}

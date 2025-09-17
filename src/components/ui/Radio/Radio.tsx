@@ -102,7 +102,7 @@ export function Radio({
   };
 
   return (
-    <div role="radiogroup" className={cn(containerLayout, className)}>
+    <div role='radiogroup' className={cn(containerLayout, className)}>
       {options.map(opt => {
         const checked = selected[0] === opt.value;
         const isDisabled = disabled || opt.disabled;
@@ -122,9 +122,9 @@ export function Radio({
             {/* 실제 라디오 (접근성/폼 연동) */}
             <input
               id={id}
-              type="radio"
+              type='radio'
               name={name}
-              className="sr-only"
+              className='sr-only'
               checked={checked}
               onChange={() => toggle(opt.value, isDisabled)}
               disabled={isDisabled}

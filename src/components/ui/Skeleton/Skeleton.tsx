@@ -10,13 +10,13 @@ export interface SkeletonProps {
   animation?: 'pulse' | 'wave' | 'none';
 }
 
-export const Skeleton: React.FC<SkeletonProps> = ({
+export const Skeleton = ({
   className,
   variant = 'rectangular',
   width,
   height,
   animation = 'pulse',
-}) => {
+}: SkeletonProps) => {
   const baseClasses = 'bg-gray-200 ';
 
   const variantClasses = {
@@ -45,7 +45,7 @@ export const Skeleton: React.FC<SkeletonProps> = ({
         className
       )}
       style={style}
-      aria-label="Loading content"
+      aria-label='Loading content'
     />
   );
 };

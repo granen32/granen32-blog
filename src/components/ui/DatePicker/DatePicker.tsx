@@ -1,0 +1,298 @@
+'use client';
+
+import React, { useEffect, useRef, useState } from 'react';
+
+import Calendar from './Calendar';
+import { DateFormat, DatePickerProps } from './types';
+
+import { cn } from '@/utils/cn';
+
+const DatePicker = ({
+  value,
+  onChange,
+  placeholder = '날짜를 선택하세요',
+  disabled = false,
+  readOnly = false,
+  error = false,
+  errorMessage,
+  label,
+  helperText,
+  required = false,
+  format = 'YYYY-MM-DD',
+  minDate,
+  maxDate,
+  size = 'md',
+  variant = 'default',
+  className,
+  icon,
+  open: controlledOpen,
+  onOpenChange,
+}: DatePickerProps) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [inputValue, setInputValue] = useState('');
+  const containerRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const isControlled = controlledOpen !== undefined;
+  const isOpenState = isControlled ? controlledOpen : isOpen;
+
+  const formatDate = (date: Date, format: DateFormat): string => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+
+    switch (format) {
+      case 'YYYY-MM-DD':
+        return `${year}-${month}-${day}`;
+      case 'MM/DD/YYYY':
+        return `${month}/${day}/${year}`;
+      case 'DD/MM/YYYY':
+        return `${day}/${month}/${year}`;
+      case 'YYYY/MM/DD':
+        return `${year}/${month}/${day}`;
+      default:
+        return `${year}-${month}-${day}`;
+    }
+  };
+
+  const parseDate = (dateString: string): Date | null => {
+    if (!dateString) return null;
+
+    let date: Date;
+    switch (format) {
+      case 'YYYY-MM-DD': {
+        date = new Date(dateString);
+        break;
+      }
+      case 'MM/DD/YYYY': {
+        const parts = dateString.split('/');
+        const month = parts[0];
+        const day = parts[1];
+        const year = parts[2];
+        if (!month || !day || !year) return null;
+        date = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+        break;
+      }
+      case 'DD/MM/YYYY': {
+        const parts = dateString.split('/');
+        const day = parts[0];
+        const month = parts[1];
+        const year = parts[2];
+        if (!day || !month || !year) return null;
+        date = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+        break;
+      }
+      case 'YYYY/MM/DD': {
+        const parts = dateString.split('/');
+        const year = parts[0];
+        const month = parts[1];
+        const day = parts[2];
+        if (!year || !month || !day) return null;
+        date = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+        break;
+      }
+      default: {
+        date = new Date(dateString);
+        break;
+      }
+    }
+
+    return isNaN(date.getTime()) ? null : date;
+  };
+
+  // value가 변경될 때 inputValue 업데이트
+  useEffect(() => {
+    if (value) {
+      setInputValue(formatDate(value, format));
+    } else {
+      setInputValue('');
+    }
+  }, [value, format]);
+
+  const handleToggle = () => {
+    if (disabled || readOnly) return;
+
+    const newOpen = !isOpenState;
+    if (!isControlled) {
+      setIsOpen(newOpen);
+    }
+    onOpenChange?.(newOpen);
+  };
+
+  const handleDateChange = (date: Date | null) => {
+    onChange?.(date);
+    if (date) {
+      setInputValue(formatDate(date, format));
+    } else {
+      setInputValue('');
+    }
+    handleToggle();
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newValue = e.target.value;
+    setInputValue(newValue);
+
+    const parsedDate = parseDate(newValue);
+    if (parsedDate) {
+      onChange?.(parsedDate);
+    } else if (newValue === '') {
+      onChange?.(null);
+    }
+  };
+
+  const handleInputFocus = () => {
+    if (disabled || readOnly) return;
+    if (!isControlled) {
+      setIsOpen(true);
+    }
+    onOpenChange?.(true);
+  };
+
+  const handleInputBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    // 포커스가 컨테이너 밖으로 나갔을 때만 닫기
+    if (
+      containerRef.current &&
+      !containerRef.current.contains(e.relatedTarget as Node)
+    ) {
+      if (!isControlled) {
+        setIsOpen(false);
+      }
+      onOpenChange?.(false);
+    }
+  };
+
+  // 외부 클릭 감지
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
+        if (!isControlled) {
+          setIsOpen(false);
+        }
+        onOpenChange?.(false);
+      }
+    };
+
+    if (isOpenState) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isOpenState, isControlled, onOpenChange]);
+
+  const getSizeClasses = (size: string) => {
+    const sizeMap = {
+      sm: 'h-8 px-3 text-sm',
+      md: 'h-10 px-3 text-base',
+      lg: 'h-12 px-4 text-lg',
+    };
+    return sizeMap[size as keyof typeof sizeMap] || sizeMap.md;
+  };
+
+  const getVariantClasses = (variant: string) => {
+    const variantMap = {
+      default:
+        'bg-white border-gray-300 focus:border-blue-500 focus:ring-blue-500',
+      outlined:
+        'bg-transparent border-2 border-gray-300 focus:border-blue-500 focus:ring-blue-500',
+      filled:
+        'bg-gray-50 border-gray-300 focus:border-blue-500 focus:ring-blue-500',
+    };
+    return variantMap[variant as keyof typeof variantMap] || variantMap.default;
+  };
+
+  const baseClasses =
+    'w-full border rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-opacity-50';
+  const sizeClasses = getSizeClasses(size);
+  const variantClasses = getVariantClasses(variant);
+  const errorClasses = error
+    ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
+    : '';
+  const disabledClasses = disabled
+    ? 'bg-gray-100 cursor-not-allowed opacity-50'
+    : '';
+
+  const inputClasses = cn(
+    baseClasses,
+    sizeClasses,
+    variantClasses,
+    errorClasses,
+    disabledClasses,
+    className
+  );
+
+  return (
+    <div ref={containerRef} className='relative'>
+      {label && (
+        <label className='block text-sm font-medium text-gray-700 mb-1'>
+          {label}
+          {required && <span className='text-red-500 ml-1'>*</span>}
+        </label>
+      )}
+
+      <div className='relative'>
+        <input
+          ref={inputRef}
+          type='text'
+          value={inputValue}
+          onChange={handleInputChange}
+          onFocus={handleInputFocus}
+          onBlur={handleInputBlur}
+          placeholder={placeholder}
+          disabled={disabled}
+          readOnly={readOnly}
+          className={inputClasses}
+        />
+
+        <button
+          type='button'
+          onClick={handleToggle}
+          disabled={disabled}
+          className='absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none'
+        >
+          {icon || (
+            <svg
+              className='w-5 h-5'
+              fill='none'
+              stroke='currentColor'
+              viewBox='0 0 24 24'
+            >
+              <path
+                strokeLinecap='round'
+                strokeLinejoin='round'
+                strokeWidth={2}
+                d='M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z'
+              />
+            </svg>
+          )}
+        </button>
+      </div>
+
+      {isOpenState && (
+        <div className='absolute z-50 mt-1 bg-white border border-gray-300 rounded-md shadow-lg'>
+          <Calendar
+            selectedDate={value || null}
+            onDateChange={handleDateChange}
+            minDate={minDate}
+            maxDate={maxDate}
+          />
+        </div>
+      )}
+
+      {error && errorMessage && (
+        <p className='mt-1 text-sm text-red-600'>{errorMessage}</p>
+      )}
+
+      {helperText && !error && (
+        <p className='mt-1 text-sm text-gray-500'>{helperText}</p>
+      )}
+    </div>
+  );
+};
+
+export default DatePicker;

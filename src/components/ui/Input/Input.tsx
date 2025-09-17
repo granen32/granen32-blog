@@ -1,6 +1,6 @@
 import React, { forwardRef, useState } from 'react';
 
-interface InputProps {
+export interface InputProps {
   label?: string;
   placeholder?: string;
   className?: string;
@@ -14,7 +14,7 @@ interface InputProps {
   helperText?: string;
 }
 
-const Input = forwardRef<HTMLInputElement, InputProps>(
+export const Input = forwardRef<HTMLInputElement, InputProps>(
   (
     {
       label,
@@ -50,14 +50,14 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       : undefined;
 
     return (
-      <div className="w-full">
+      <div className='w-full'>
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-sm font-medium text-primary  mb-1"
+            className='block text-sm font-medium text-primary  mb-1'
           >
             {label}
-            {required && <span className="text-red-500 ml-1">*</span>}
+            {required && <span className='text-red-500 ml-1'>*</span>}
           </label>
         )}
         <input
@@ -92,12 +92,12 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           }
         />
         {error && (
-          <p id={`${inputId}-error`} className="mt-1 text-sm text-red-600 ">
+          <p id={`${inputId}-error`} className='mt-1 text-sm text-red-600 '>
             {error}
           </p>
         )}
         {helperText && !error && (
-          <p id={`${inputId}-helper`} className="mt-1 text-sm text-gray-500 ">
+          <p id={`${inputId}-helper`} className='mt-1 text-sm text-gray-500 '>
             {helperText}
           </p>
         )}
@@ -107,5 +107,3 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 );
 
 Input.displayName = 'Input';
-
-export default Input;

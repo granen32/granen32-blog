@@ -47,39 +47,39 @@ const UserProfileSection = () => {
   };
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-lg">
-      <h2 className="text-xl font-semibold mb-4">사용자 프로필</h2>
+    <div className='bg-white p-6 rounded-lg shadow-lg'>
+      <h2 className='text-xl font-semibold mb-4'>사용자 프로필</h2>
       <button
         onClick={loadUserData}
-        className="mb-4 px-4 py-2 bg-blue-500 text-primary rounded hover:bg-blue-600"
+        className='mb-4 px-4 py-2 bg-blue-500 text-primary rounded hover:bg-blue-600'
       >
         프로필 로드
       </button>
 
       <SectionLoader
-        sectionKey="userProfile"
+        sectionKey='userProfile'
         skeleton={
-          <div className="flex items-center space-x-4">
-            <SkeletonAvatar size="LARGE" />
-            <div className="flex-1">
-              <Skeleton className="w-1/3 h-6 mb-2" variant="text" />
-              <Skeleton className="w-1/2 h-4 mb-2" variant="text" />
+          <div className='flex items-center space-x-4'>
+            <SkeletonAvatar size='LARGE' />
+            <div className='flex-1'>
+              <Skeleton className='w-1/3 h-6 mb-2' variant='text' />
+              <Skeleton className='w-1/2 h-4 mb-2' variant='text' />
               <SkeletonText lines={2} />
             </div>
           </div>
         }
       >
         {userData && (
-          <div className="flex items-center space-x-4">
+          <div className='flex items-center space-x-4'>
             <img
               src={userData.avatar}
               alt={userData.name}
-              className="w-16 h-16 rounded-full"
+              className='w-16 h-16 rounded-full'
             />
             <div>
-              <h3 className="text-lg font-semibold">{userData.name}</h3>
-              <p className="text-primary">{userData.email}</p>
-              <p className="text-gray-500 mt-2">{userData.bio}</p>
+              <h3 className='text-lg font-semibold'>{userData.name}</h3>
+              <p className='text-primary'>{userData.email}</p>
+              <p className='text-gray-500 mt-2'>{userData.bio}</p>
             </div>
           </div>
         )}
@@ -113,35 +113,35 @@ const DataTableSection = () => {
   };
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-lg">
-      <h2 className="text-xl font-semibold mb-4">데이터 테이블</h2>
+    <div className='bg-white p-6 rounded-lg shadow-lg'>
+      <h2 className='text-xl font-semibold mb-4'>데이터 테이블</h2>
       <button
         onClick={loadTableData}
-        className="mb-4 px-4 py-2 bg-green-500 text-primary rounded hover:bg-green-600"
+        className='mb-4 px-4 py-2 bg-green-500 text-primary rounded hover:bg-green-600'
       >
         테이블 데이터 로드
       </button>
 
       <SectionLoader
-        sectionKey="dataTable"
+        sectionKey='dataTable'
         skeleton={<SkeletonTable rows={4} columns={4} />}
       >
-        <table className="w-full">
+        <table className='w-full'>
           <thead>
-            <tr className="border-b">
-              <th className="text-left p-2">ID</th>
-              <th className="text-left p-2">제품명</th>
-              <th className="text-left p-2">가격</th>
-              <th className="text-left p-2">재고</th>
+            <tr className='border-b'>
+              <th className='text-left p-2'>ID</th>
+              <th className='text-left p-2'>제품명</th>
+              <th className='text-left p-2'>가격</th>
+              <th className='text-left p-2'>재고</th>
             </tr>
           </thead>
           <tbody>
             {tableData.map(item => (
-              <tr key={item.id} className="border-b">
-                <td className="p-2">{item.id}</td>
-                <td className="p-2">{item.name}</td>
-                <td className="p-2">{item.price}</td>
-                <td className="p-2">{item.stock}</td>
+              <tr key={item.id} className='border-b'>
+                <td className='p-2'>{item.id}</td>
+                <td className='p-2'>{item.name}</td>
+                <td className='p-2'>{item.price}</td>
+                <td className='p-2'>{item.stock}</td>
               </tr>
             ))}
           </tbody>
@@ -171,26 +171,26 @@ const ImageGallerySection = () => {
   };
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-lg">
-      <h2 className="text-xl font-semibold mb-4">이미지 갤러리</h2>
+    <div className='bg-white p-6 rounded-lg shadow-lg'>
+      <h2 className='text-xl font-semibold mb-4'>이미지 갤러리</h2>
       <button
         onClick={loadImages}
-        className="mb-4 px-4 py-2 bg-purple-500 text-primary rounded hover:bg-purple-600"
+        className='mb-4 px-4 py-2 bg-purple-500 text-primary rounded hover:bg-purple-600'
       >
         이미지 로드
       </button>
 
       <SectionLoader
-        sectionKey="imageGallery"
+        sectionKey='imageGallery'
         skeleton={<SkeletonImageGrid rows={2} columns={3} />}
       >
-        <div className="grid grid-cols-3 gap-4">
+        <div className='grid grid-cols-3 gap-4'>
           {images.map((src, index) => (
             <img
               key={index}
               src={src}
               alt={`이미지 ${index + 1}`}
-              className="w-full aspect-square object-cover rounded-lg"
+              className='w-full aspect-square object-cover rounded-lg'
             />
           ))}
         </div>
@@ -212,11 +212,11 @@ const SimpleLoadingExample = () => {
   };
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-lg">
-      <h2 className="text-xl font-semibold mb-4">간단한 로딩 예시</h2>
+    <div className='bg-white p-6 rounded-lg shadow-lg'>
+      <h2 className='text-xl font-semibold mb-4'>간단한 로딩 예시</h2>
       <button
         onClick={loadContent}
-        className="mb-4 px-4 py-2 bg-red-500 text-primary rounded hover:bg-red-600"
+        className='mb-4 px-4 py-2 bg-red-500 text-primary rounded hover:bg-red-600'
       >
         콘텐츠 로드
       </button>
@@ -224,14 +224,14 @@ const SimpleLoadingExample = () => {
       <LoadingWrapper
         isLoading={isLoading}
         skeleton={
-          <div className="space-y-3">
-            <Skeleton className="w-full h-4" variant="text" />
-            <Skeleton className="w-3/4 h-4" variant="text" />
-            <Skeleton className="w-1/2 h-4" variant="text" />
+          <div className='space-y-3'>
+            <Skeleton className='w-full h-4' variant='text' />
+            <Skeleton className='w-3/4 h-4' variant='text' />
+            <Skeleton className='w-1/2 h-4' variant='text' />
           </div>
         }
       >
-        <p className="text-primary">{content}</p>
+        <p className='text-primary'>{content}</p>
       </LoadingWrapper>
     </div>
   );
@@ -239,9 +239,9 @@ const SimpleLoadingExample = () => {
 
 const AsyncLoadingExample = () => {
   return (
-    <div className="bg-white p-6 rounded-lg shadow-lg">
-      <h2 className="text-xl font-semibold mb-4">비동기 로딩 예시</h2>
-      <p className="text-primary mb-4">
+    <div className='bg-white p-6 rounded-lg shadow-lg'>
+      <h2 className='text-xl font-semibold mb-4'>비동기 로딩 예시</h2>
+      <p className='text-primary mb-4'>
         컴포넌트가 마운트되면 자동으로 로딩됩니다.
       </p>
 
@@ -250,10 +250,10 @@ const AsyncLoadingExample = () => {
         minLoadingTime={2000}
         skeleton={<SkeletonList items={3} />}
       >
-        <div className="space-y-2">
-          <p className="text-primary">✅ 비동기 로딩이 완료되었습니다!</p>
-          <p className="text-primary">✅ 최소 로딩 시간이 지났습니다!</p>
-          <p className="text-primary">✅ 이제 실제 콘텐츠를 볼 수 있습니다!</p>
+        <div className='space-y-2'>
+          <p className='text-primary'>✅ 비동기 로딩이 완료되었습니다!</p>
+          <p className='text-primary'>✅ 최소 로딩 시간이 지났습니다!</p>
+          <p className='text-primary'>✅ 이제 실제 콘텐츠를 볼 수 있습니다!</p>
         </div>
       </AsyncWrapper>
     </div>
@@ -263,13 +263,13 @@ const AsyncLoadingExample = () => {
 // 메인 데모 컴포넌트
 const LoadingDemoContent = () => {
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="max-w-6xl mx-auto px-4">
-        <h1 className="text-3xl font-bold text-primary mb-8 text-center">
+    <div className='min-h-screen bg-gray-50 py-8'>
+      <div className='max-w-6xl mx-auto px-4'>
+        <h1 className='text-3xl font-bold text-primary mb-8 text-center'>
           스켈레톤 UI & 로딩 컴포넌트 데모
         </h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
           <UserProfileSection />
           <DataTableSection />
           <ImageGallerySection />
@@ -277,20 +277,20 @@ const LoadingDemoContent = () => {
           <AsyncLoadingExample />
 
           {/* 스켈레톤 컴포넌트 예시 */}
-          <div className="bg-white p-6 rounded-lg shadow-lg">
-            <h2 className="text-xl font-semibold mb-4">
+          <div className='bg-white p-6 rounded-lg shadow-lg'>
+            <h2 className='text-xl font-semibold mb-4'>
               스켈레톤 컴포넌트 예시
             </h2>
-            <div className="space-y-4">
+            <div className='space-y-4'>
               <SkeletonCard />
               <SkeletonList items={3} />
             </div>
           </div>
 
           {/* 스피너 예시 */}
-          <div className="bg-white p-6 rounded-lg shadow-lg">
-            <h2 className="text-xl font-semibold mb-4">스피너 예시</h2>
-            <div className="flex items-center space-x-4">
+          <div className='bg-white p-6 rounded-lg shadow-lg'>
+            <h2 className='text-xl font-semibold mb-4'>스피너 예시</h2>
+            <div className='flex items-center space-x-4'>
               <Spinner size={CommonSize.SMALL} />
               <Spinner size={CommonSize.MEDIUM} />
               <Spinner size={CommonSize.LARGE} />
