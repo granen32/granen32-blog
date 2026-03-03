@@ -68,7 +68,7 @@ const Avatar = ({
   const statusClasses = getStatusClasses(status as AvatarStatus);
 
   const baseClasses =
-    'relative inline-flex items-center justify-center bg-bg-tertiary text-primary font-semibold overflow-hidden';
+    'relative inline-flex items-center justify-center overflow-hidden border border-border-primary bg-bg-tertiary text-primary font-semibold shadow-soft';
   const clickableClasses = onClick
     ? 'cursor-pointer hover:opacity-80 transition-opacity'
     : '';
@@ -96,7 +96,7 @@ const Avatar = ({
 
       {/* 폴백 (이미지 없거나 로드 실패 시) */}
       {(!src || imageError) && (
-        <div className='w-full h-full flex items-center justify-center bg-gradient-to-br from-brand to-brand-dark text-white'>
+        <div className='flex h-full w-full items-center justify-center bg-gradient-to-br from-brand to-brand-strong text-white'>
           {fallback ? (
             <span className='font-semibold'>{getInitials(fallback)}</span>
           ) : (

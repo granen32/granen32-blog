@@ -44,9 +44,10 @@ const AvatarGroup = ({
       {visibleChildren.map((child, index) => (
         <div
           key={index}
-          className={cn('relative', index > 0 && `ml-${Math.abs(spacing)}`)}
+          className='relative'
           style={{
             zIndex: visibleChildren.length - index,
+            marginLeft: index > 0 ? `${spacing * 0.25}rem` : undefined,
           }}
         >
           {child}
@@ -58,11 +59,11 @@ const AvatarGroup = ({
           className={cn(
             'relative flex items-center justify-center bg-bg-tertiary text-primary font-semibold border-2 border-white',
             sizeClasses,
-            variantClasses,
-            `ml-${Math.abs(spacing)}`
+            variantClasses
           )}
           style={{
             zIndex: 0,
+            marginLeft: `${spacing * 0.25}rem`,
           }}
         >
           +{remainingCount}

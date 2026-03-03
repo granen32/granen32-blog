@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { useLocale, useLocaleInitialization } from '@/hooks/useLocaleStore';
-import { useNavigationTranslations } from '@/hooks/useTranslations';
 import { localeFlags, localeNames, locales, type Locale } from '@/i18n/config';
 import { cn } from '@/utils/cn';
 
@@ -21,10 +20,10 @@ const LanguageSwitcher = ({
   variant = 'dropdown',
 }: LanguageSwitcherProps) => {
   const { currentLocale, isChanging, changeLocale } = useLocale();
-  const t = useNavigationTranslations();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const languageLabel = currentLocale === 'ko' ? '언어' : 'Language';
 
   // 언어 초기화
   useLocaleInitialization();
@@ -67,22 +66,15 @@ const LanguageSwitcher = ({
 
   const handleLanguageChange = (newLocale: Locale) => {
     try {
-      // 현재 로케일과 동일한 경우 아무것도 하지 않음
       if (newLocale === currentLocale) {
         setIsOpen(false);
         return;
       }
 
-      console.log('🔍 언어 변경 디버깅:');
-      console.log('현재 로케일:', currentLocale);
-      console.log('새 로케일:', newLocale);
-
-      // Zustand 스토어를 통한 언어 변경
       changeLocale(newLocale);
       setIsOpen(false);
     } catch (error) {
       console.error('언어 변경 중 오류 발생:', error);
-      // 에러가 발생해도 드롭다운은 닫기
       setIsOpen(false);
     }
   };
@@ -102,13 +94,13 @@ const LanguageSwitcher = ({
             onClick={() => handleLanguageChange(locale)}
             className={cn(
               'flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition-colors',
-              'hover:bg-gray-100 ',
-              'focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2',
+              'hover:bg-bg-muted',
+              'focus:outline-none focus:ring-2 focus:ring-[rgba(138,90,52,0.3)] focus:ring-offset-2 focus:ring-offset-bg-primary',
               currentLocale === locale
-                ? 'bg-blue-100 text-blue-700  '
-                : 'text-primary '
+                ? 'bg-bg-secondary text-brand'
+                : 'text-primary'
             )}
-            aria-label={`${t('language')} ${localeNames[locale]}`}
+            aria-label={`${languageLabel} ${localeNames[locale]}`}
             aria-pressed={currentLocale === locale}
             type='button'
           >
@@ -128,13 +120,12 @@ const LanguageSwitcher = ({
         ref={buttonRef}
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          'flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition-colors',
-          'bg-white  border border-gray-300 ',
-          'hover:bg-gray-50 ',
-          'focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2',
+          'flex items-center gap-2 rounded-full border border-border-primary bg-bg-panel px-4 py-2 text-sm font-medium text-primary transition-colors shadow-soft',
+          'hover:border-border-strong hover:bg-bg-muted',
+          'focus:outline-none focus:ring-2 focus:ring-[rgba(138,90,52,0.3)] focus:ring-offset-2 focus:ring-offset-bg-primary',
           isChanging && 'opacity-50 cursor-not-allowed'
         )}
-        aria-label={t('language')}
+        aria-label={languageLabel}
         aria-expanded={isOpen}
         aria-haspopup='listbox'
         type='button'
@@ -180,9 +171,9 @@ const LanguageSwitcher = ({
 
           {/* Dropdown */}
           <div
-            className='absolute right-0 mt-2 w-48 bg-white  border border-gray-300  rounded-md shadow-lg z-20'
+            className='absolute right-0 z-20 mt-2 w-48 rounded-2xl border border-border-primary bg-bg-panel p-1 shadow-lift'
             role='listbox'
-            aria-label={t('language')}
+            aria-label={languageLabel}
           >
             <div className='py-1'>
               {locales.map(locale => (
@@ -190,12 +181,12 @@ const LanguageSwitcher = ({
                   key={locale}
                   onClick={() => handleLanguageChange(locale)}
                   className={cn(
-                    'w-full flex items-center gap-3 px-4 py-2 text-sm text-left transition-colors',
-                    'hover:bg-gray-100 ',
-                    'focus:outline-none focus:bg-gray-100 ',
+                    'flex w-full items-center gap-3 rounded-xl px-4 py-2 text-left text-sm transition-colors',
+                    'hover:bg-bg-muted',
+                    'focus:outline-none focus:bg-bg-muted',
                     currentLocale === locale
-                      ? 'bg-blue-50 text-blue-700 '
-                      : 'text-primary '
+                      ? 'bg-bg-secondary text-brand'
+                      : 'text-primary'
                   )}
                   role='option'
                   aria-selected={currentLocale === locale}

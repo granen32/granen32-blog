@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 import TestComponent from '@/components/TestComponent';
 import { Button } from '@/components/ui/Button/Button';
-import { Card } from '@/components/ui/Card';
+import { Section } from '@/components/ui/Layout';
 
 export default function TestPage() {
   const [currentTest, setCurrentTest] = useState('default');
@@ -31,41 +31,41 @@ export default function TestPage() {
   };
 
   return (
-    <div className="p-8">
-      <div className="max-w-6xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+    <div className='p-8'>
+      <div className='max-w-6xl mx-auto'>
+        <div className='mb-8'>
+          <h1 className='text-4xl font-bold text-gray-900 mb-4'>
             🧪 테스트 페이지
           </h1>
-          <p className="text-lg text-gray-600">
+          <p className='text-lg text-gray-600'>
             다양한 UI 컴포넌트들을 테스트하고 확인할 수 있는 페이지입니다.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-4 gap-8">
+        <div className='grid lg:grid-cols-4 gap-8'>
           {/* 테스트 선택 사이드바 */}
-          <div className="lg:col-span-1">
-            <Card className="p-4">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">
+          <div className='lg:col-span-1'>
+            <Section className='p-4'>
+              <h2 className='text-lg font-semibold text-gray-900 mb-4'>
                 테스트 유형
               </h2>
-              <div className="space-y-2">
+              <div className='space-y-2'>
                 {Object.entries(testConfigs).map(([key, config]) => (
                   <Button
                     key={key}
                     onClick={() => setCurrentTest(key)}
                     type={currentTest === key ? 'primary' : 'secondary'}
-                    className="w-full justify-start"
+                    className='w-full justify-start'
                   >
                     {config.title}
                   </Button>
                 ))}
               </div>
-            </Card>
+            </Section>
           </div>
 
           {/* 테스트 컴포넌트 영역 */}
-          <div className="lg:col-span-3">
+          <div className='lg:col-span-3'>
             <TestComponent
               {...testConfigs[currentTest as keyof typeof testConfigs]}
             />
@@ -73,11 +73,11 @@ export default function TestPage() {
         </div>
 
         {/* 추가 정보 */}
-        <div className="mt-12 bg-blue-50 border border-blue-200 rounded-lg p-6">
-          <h3 className="text-lg font-semibold text-blue-900 mb-2">
+        <div className='mt-12 bg-blue-50 border border-blue-200 rounded-lg p-6'>
+          <h3 className='text-lg font-semibold text-blue-900 mb-2'>
             테스트 가이드
           </h3>
-          <div className="text-blue-800 space-y-2">
+          <div className='text-blue-800 space-y-2'>
             <p>
               • <strong>기본 테스트:</strong> 입력 필드와 토글 스위치를
               테스트합니다.

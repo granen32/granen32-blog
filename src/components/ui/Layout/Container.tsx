@@ -4,7 +4,17 @@ import { BaseLayoutProps } from '@/types/layout/types';
 import { cn } from '@/utils/cn';
 
 interface ContainerProps extends BaseLayoutProps {
-  maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
+  maxWidth?:
+    | 'sm'
+    | 'md'
+    | 'lg'
+    | 'xl'
+    | '2xl'
+    | '4xl'
+    | '5xl'
+    | '6xl'
+    | '7xl'
+    | 'full';
   center?: boolean;
   fluid?: boolean;
 }
@@ -26,6 +36,10 @@ const Container = ({
       lg: 'max-w-lg',
       xl: 'max-w-xl',
       '2xl': 'max-w-2xl',
+      '4xl': 'max-w-4xl',
+      '5xl': 'max-w-5xl',
+      '6xl': 'max-w-6xl',
+      '7xl': 'max-w-7xl',
       full: 'max-w-full',
     };
     return maxWidthMap[maxWidth as keyof typeof maxWidthMap] || maxWidthMap.xl;

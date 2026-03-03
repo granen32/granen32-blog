@@ -2,62 +2,113 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useTranslations } from 'next-intl';
 
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
+import { defaultLocale } from '@/i18n/config';
+import {
+  extractLocaleFromPath,
+  getLocalizedPath,
+  removeLocaleFromPath,
+} from '@/utils/locale';
 
 export default function Sidebar() {
   const pathname = usePathname();
-  const t = useTranslations('navigation');
+  const activeLocale = extractLocaleFromPath(pathname) ?? defaultLocale;
+  const normalizedPath = removeLocaleFromPath(pathname);
+  const labels =
+    activeLocale === 'ko'
+      ? {
+          home: '홈',
+          blog: '블로그',
+          craft: '작업',
+          about: '소개',
+          admin: '관리',
+        }
+      : {
+          home: 'Home',
+          blog: 'Blog',
+          craft: 'Work',
+          about: 'About',
+          admin: 'Admin',
+        };
 
   const menuItems = [
-    { id: 'home', path: '/', icon: '🏠', title: t('home') },
-    { id: 'blog', path: '/blog', icon: '📝', title: t('blog') },
-    { id: 'craft', path: '/craft', icon: '🎨', title: t('craft') },
-    { id: 'about', path: '/about', icon: '👋', title: t('about') },
-    { id: 'test', path: '/test', icon: '🧪', title: '테스트' },
-    { id: 'admin', path: '/admin', icon: '⚙️', title: t('admin') },
+    { id: 'home', path: '/', index: '01', title: labels.home },
+    { id: 'blog', path: '/blog', index: '02', title: labels.blog },
+    { id: 'craft', path: '/craft', index: '03', title: labels.craft },
+    { id: 'about', path: '/about', index: '04', title: labels.about },
+    { id: 'admin', path: '/admin', index: '05', title: labels.admin },
   ];
 
   return (
-    <div className="w-64 h-screen bg-gray-900 text-white fixed left-0 top-0 overflow-y-auto">
-      <div className="p-6">
-        <div className="mb-8">
-          <h1 className="text-2xl font-bold text-white">개인 블로그</h1>
-          <p className="text-gray-400 text-sm mt-2">개발자의 기록</p>
+    <aside className='border-b border-border-primary bg-[rgba(255,250,242,0.85)] backdrop-blur-xl lg:fixed lg:inset-y-0 lg:left-0 lg:w-80 lg:border-b-0 lg:border-r'>
+      <div className='flex h-full flex-col px-5 py-5 sm:px-6 lg:px-8 lg:py-8'>
+        <div className='flex items-start justify-between gap-4 lg:block'>
+          <div>
+            <Link href={getLocalizedPath('/', activeLocale)} className='block'>
+              <p className='text-[0.72rem] font-semibold uppercase tracking-[0.32em] text-brand'>
+                Studio Log
+              </p>
+              <h1 className='mt-3 font-display text-4xl leading-none text-primary'>
+                Granen
+                <span className='block text-secondary'>Archive</span>
+              </h1>
+            </Link>
+            <p className='mt-4 max-w-[15rem] text-sm leading-6 text-secondary'>
+              Product thinking, frontend craft, and notes reorganized for a
+              personal portfolio.
+            </p>
+          </div>
+
+          <LanguageSwitcher className='shrink-0 lg:hidden' />
         </div>
 
-        <nav className="space-y-2">
+        <nav className='mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-1'>
           {menuItems.map(item => {
-            const isActive = pathname === item.path;
+            const href = getLocalizedPath(item.path, activeLocale);
+            const isActive = normalizedPath === item.path;
             return (
               <Link
                 key={item.id}
-                href={item.path}
-                className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
+                href={href}
+                className={`group rounded-[1.25rem] border px-4 py-3 transition duration-200 ${
                   isActive
-                    ? 'bg-blue-600 text-white'
-                    : 'text-gray-300 hover:bg-gray-800 hover:text-white'
+                    ? 'border-border-strong bg-bg-secondary text-primary shadow-soft'
+                    : 'border-border-primary bg-bg-panel text-secondary hover:-translate-y-0.5 hover:border-border-strong hover:bg-bg-panel'
                 }`}
               >
-                <span className="text-lg">{item.icon}</span>
-                <span className="font-medium">{item.title}</span>
+                <div className='flex items-center justify-between gap-3'>
+                  <span className='text-xs font-semibold uppercase tracking-[0.24em] text-tertiary'>
+                    {item.index}
+                  </span>
+                  <span className='font-medium text-primary'>{item.title}</span>
+                </div>
               </Link>
             );
           })}
         </nav>
 
-        <div className="mt-8">
+        <div className='mt-8 hidden lg:block'>
           <LanguageSwitcher />
         </div>
-      </div>
 
-      <div className="absolute bottom-6 left-6 right-6">
-        <div className="text-center text-gray-400 text-sm">
-          <p>© 2025 개인 블로그</p>
-          <p className="mt-1">Built with Next.js</p>
+        <div className='mt-8 rounded-[1.5rem] border border-border-primary bg-bg-muted p-4'>
+          <p className='text-xs uppercase tracking-[0.24em] text-brand'>
+            Design note
+          </p>
+          <p className='mt-3 text-sm leading-6 text-secondary'>
+            Shared components were kept. Product branding and company-heavy UI
+            signals were removed.
+          </p>
+        </div>
+
+        <div className='mt-auto pt-8 text-sm text-tertiary'>
+          <p>© 2026 Studio Log</p>
+          <p className='mt-1'>
+            Built with Next.js and a smaller design system.
+          </p>
         </div>
       </div>
-    </div>
+    </aside>
   );
 }

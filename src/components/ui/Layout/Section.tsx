@@ -16,11 +16,11 @@ const Section = ({
 }: SectionProps) => {
   const getVariantClasses = (variant: string) => {
     const variantMap = {
-      default: 'bg-bg-primary border border-border-primary',
-      card: 'bg-bg-secondary border border-border-secondary',
-      elevated: 'bg-bg-primary border-0',
-      outlined: 'bg-transparent border border-border-primary',
-      filled: 'bg-bg-tertiary border-0',
+      default: 'border border-border-primary bg-bg-panel',
+      card: 'border border-border-primary bg-bg-secondary',
+      elevated: 'border border-border-primary bg-bg-panel',
+      outlined: 'border border-border-secondary bg-transparent',
+      filled: 'border border-border-primary bg-bg-tertiary',
     };
     return variantMap[variant as keyof typeof variantMap] || variantMap.default;
   };
@@ -39,15 +39,15 @@ const Section = ({
     const shadowMap = {
       none: '',
       sm: 'shadow-sm',
-      md: 'shadow-md',
-      lg: 'shadow-lg',
-      xl: 'shadow-xl',
+      md: 'shadow-soft',
+      lg: 'shadow-lift',
+      xl: 'shadow-lift',
     };
     return shadowMap[shadow as keyof typeof shadowMap] || shadowMap.md;
   };
 
   const getRoundedClasses = (rounded: boolean) => {
-    return rounded ? 'rounded-lg' : '';
+    return rounded ? 'rounded-3xl' : '';
   };
 
   const getGapStyle = () => {
@@ -80,7 +80,7 @@ const Section = ({
     return {};
   };
 
-  const baseClasses = 'block';
+  const baseClasses = 'block backdrop-blur-[2px]';
   const variantClasses = getVariantClasses(variant);
   const sizeClasses = padding === undefined ? getSizeClasses(size) : '';
   const shadowClasses = getShadowClasses(shadow);

@@ -57,40 +57,41 @@ export const Button = ({
   let sizeClasses = '';
   switch (size) {
     case 'SMALL':
-      sizeClasses = 'h-[32px] px-4 gap-0 text-sm';
+      sizeClasses = 'min-h-9 px-4 gap-1 text-sm';
       break;
     case 'XLARGE':
-      sizeClasses = 'h-[56px] px-8 gap-3 text-lg';
+      sizeClasses = 'min-h-14 px-8 gap-3 text-base';
       break;
     case 'LARGE':
-      sizeClasses = 'h-[48px] px-7 gap-2 text-lg';
+      sizeClasses = 'min-h-12 px-7 gap-2 text-base';
       break;
     case 'MEDIUM':
     default:
-      sizeClasses = 'h-[40px] px-5 gap-1 text-base';
+      sizeClasses = 'min-h-11 px-5 gap-2 text-sm';
       break;
   }
 
   const baseClasses =
-    'rounded-[6px] flex flex-row justify-center items-center cursor-pointer';
+    'inline-flex flex-row items-center justify-center rounded-full border font-semibold tracking-[0.01em] transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(138,90,52,0.3)] focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary';
 
   let variantClasses = '';
   if (disabled) {
     variantClasses =
-      'bg-[rgba(218,218,218,1)] text-[rgba(125,125,125,1)] cursor-not-allowed';
+      'border-border-primary bg-bg-muted text-tertiary cursor-not-allowed';
   } else {
     switch (type) {
       case 'primary':
       default:
-        variantClasses = 'text-primary bg-[rgba(102,73,239,1)]';
+        variantClasses =
+          'border-brand bg-brand text-inverse hover:-translate-y-0.5 hover:bg-brand-strong hover:shadow-soft';
         break;
       case 'secondary':
         variantClasses =
-          'text-black bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_1px_2px_0_rgba(0,0,0,0.12)]';
+          'border-border-strong bg-bg-panel text-primary hover:-translate-y-0.5 hover:border-brand hover:text-brand';
         break;
       case 'black':
         variantClasses =
-          'bg-[rgba(24,24,27,1)] shadow-[0_0_0_1px_rgba(24,24,27,1),0_1px_2px_0_rgba(0,0,0,0.4),inset_0_0.75px_0_0_rgba(255,255,255,0.2)]';
+          'border-[#1f1a17] bg-[#1f1a17] text-[#fffaf2] hover:-translate-y-0.5 hover:bg-[#151210]';
         break;
     }
   }
@@ -107,10 +108,10 @@ export const Button = ({
   };
 
   const resolvedIconColorClass = disabled
-    ? 'text-gray-400'
+    ? 'text-tertiary'
     : type === 'secondary'
-      ? 'text-black'
-      : 'text-primary';
+      ? 'text-primary'
+      : 'text-inverse';
 
   const fullClass = full ? 'w-full' : '';
   const fullRoundedClass = fullRounded ? 'rounded-full' : '';

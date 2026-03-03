@@ -1,12 +1,21 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Cormorant_Garamond, Manrope } from 'next/font/google';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'] });
+const manrope = Manrope({
+  subsets: ['latin'],
+  variable: '--font-sans',
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  variable: '--font-display',
+  weight: ['500', '600', '700'],
+});
 
 export const metadata: Metadata = {
-  title: '개인 블로그',
-  description: '개발자의 기록과 생각을 담은 개인 블로그입니다.',
+  title: 'Studio Log',
+  description: '개인 블로그와 포트폴리오를 함께 다루는 인터페이스 아카이브',
 };
 
 export default function RootLayout({
@@ -16,7 +25,9 @@ export default function RootLayout({
 }>) {
   return (
     <html>
-      <body className={inter.className}>{children}</body>
+      <body className={`${manrope.variable} ${cormorant.variable}`}>
+        {children}
+      </body>
     </html>
   );
 }

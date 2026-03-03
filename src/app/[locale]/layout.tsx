@@ -27,14 +27,10 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale}>
-      <body>
-        <NextIntlClientProvider messages={messages}>
-          <LocaleProvider>
-            <Providers>{children}</Providers>
-          </LocaleProvider>
-        </NextIntlClientProvider>
-      </body>
-    </html>
+    <NextIntlClientProvider messages={messages}>
+      <LocaleProvider>
+        <Providers>{children}</Providers>
+      </LocaleProvider>
+    </NextIntlClientProvider>
   );
 }

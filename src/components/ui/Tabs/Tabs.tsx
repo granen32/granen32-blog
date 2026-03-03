@@ -141,7 +141,7 @@ export const Tabs = forwardRef<TabsHandle, TabsProps>(function Tabs(
       aria-label={mode === 'tab' ? 'Tabs' : 'Step Progress'}
       onKeyDown={onKeyDown}
     >
-      <ol className='flex flex-wrap items-center gap-2 border rounded-full bg-white p-1'>
+      <ol className='flex flex-wrap items-center gap-2 rounded-full border border-border-primary bg-bg-panel/90 p-1.5 shadow-soft'>
         {steps.map((step, idx) => {
           const isCurrent = step.key === currentKey;
           const isPast = idx < currentIndex;
@@ -160,15 +160,17 @@ export const Tabs = forwardRef<TabsHandle, TabsProps>(function Tabs(
           const pillClass = cn(
             baseBtn,
             isCurrent
-              ? 'bg-black text-white'
-              : 'text-gray-800 hover:text-black',
-            !clickable && 'opacity-50 cursor-not-allowed'
+              ? 'bg-primary text-inverse shadow-soft'
+              : 'text-secondary hover:text-primary',
+            !clickable && 'cursor-not-allowed opacity-50'
           );
 
           const numberBadgeClass = cn(
             'mr-2 inline-flex items-center justify-center rounded-full',
             'w-5 h-5 text-xs font-medium',
-            isCurrent ? 'bg-white text-black' : 'bg-gray-200 text-gray-700'
+            isCurrent
+              ? 'bg-bg-panel text-primary'
+              : 'bg-bg-muted text-secondary'
           );
 
           const handleClick = () => {

@@ -127,22 +127,22 @@ export function BreadCrumb({
 
   return (
     <nav aria-label='Breadcrumb' className={cn('text-sm', className)}>
-      <ol className='flex flex-wrap items-center gap-2 text-gray-600'>
+      <ol className='flex flex-wrap items-center gap-2 text-secondary'>
         {computed.map((c, idx) => (
           <li key={idx} className='flex items-center'>
             {idx > 0 && (
-              <span className='mx-2 select-none text-gray-400'>
+              <span className='mx-2 select-none text-tertiary'>
                 {separator}
               </span>
             )}
             {c.current || !c.href ? (
-              <span aria-current='page' className='text-gray-900 font-medium'>
+              <span aria-current='page' className='font-medium text-primary'>
                 {c.label}
               </span>
             ) : (
               <Link
                 href={c.href}
-                className='hover:text-gray-900 underline-offset-2 hover:underline'
+                className='underline-offset-2 transition-colors hover:text-primary hover:underline'
               >
                 {c.label}
               </Link>
